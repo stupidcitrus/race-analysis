@@ -2078,7 +2078,10 @@ function drSamples(days, mode, sea){
   }
   return S2;
 }
-function twsBins(X){ const b = new Map(); X.tws.forEach((w,i)=>{ const k = Math.floor(w); if(!b.has(k)) b.set(k, []); b.get(k).push(i); }); return [...b.entries()].filter(([,a])=>a.length >= 30).sort((p,q)=>p[0]-q[0]); }
+// fasce di vento del daily report (kn): 5–8, 8–10, 10–12, 12–14, 14–16, 16–18, oltre 18. Sotto 5 kn i dati non entrano nelle tabelle.
+const TWB = [5, 8, 10, 12, 14, 16, 18];
+const twsLab = w => { const j = TWB.indexOf(w); return j < TWB.length-1 ? `${w} to ${TWB[j+1]}` : `${w}+`; };
+function twsBins(X){ const b = new Map(); X.tws.forEach((w,i)=>{ if(w==null || w < TWB[0]) return; let k = TWB[0]; for(const x of TWB) if(w >= x) k = x; if(!b.has(k)) b.set(k, []); b.get(k).push(i); }); return [...b.entries()].filter(([,a])=>a.length >= 30).sort((p,q)=>p[0]-q[0]); }
 const avgOf = (arr, ii) => { let s=0, c=0; for(const i of ii){ const v = arr[i]; if(v!=null && fin(v)){ s+=v; c++; } } return c ? s/c : NaN; };
 const pctl = (a, p) => { const b = a.filter(v=>v!=null && fin(v)).sort((x,y)=>x-y); return b.length ? b[Math.min(b.length-1, Math.floor(b.length*p))] : NaN; };
 // passo delle colonne scelto dai dati: 6–10 colonne tra il 5° e il 95° percentile (valori interi → passo minimo 1)
@@ -2126,7 +2129,7 @@ function heatHTML(H, col, mode, vk){
   let h = `<div class="tablewrap"><table class="heat"><thead><tr><th class="ax rh">TWS (kn) ↓</th><th class="ax" colspan="${keys.length}">${esc(cfg.l)} (${cfg.u}) →</th></tr><tr><th class="rh"></th>${keys.map(k=>`<th>${lab(k)}</th>`).join('')}</tr></thead><tbody>`;
   for(const r of H){
     const vals = [...r.m.values()].map(x=>x.v).filter(fin), lo = Math.min(...vals), hi = Math.max(...vals);
-    h += `<tr><th class="rh">${r.w} to ${r.w+1}</th>` + keys.map(k=>{ const c = r.m.get(k); if(!c) return '<td class="na"></td>';
+    h += `<tr><th class="rh">${twsLab(r.w)}</th>` + keys.map(k=>{ const c = r.m.get(k); if(!c) return '<td class="na"></td>';
       const f = hi>lo ? (c.v-lo)/(hi-lo) : 1, bg = `rgba(${rgb},${(0.08+0.72*f).toFixed(2)})`, fg = f > 0.7 ? '#fff' : '#111';
       return `<td class="${c.v===hi?'best':''}" style="background:${bg};color:${fg}" data-cell="${S.cells.push({X:H.X, ii:c.ii, w:r.w, k, bin, dd, col, mode, vk})-1}" title="VMG ${fd1(c.v,2)} kn · ${c.n} s of data · click for the photos">${fd1(c.bsp,1)}<small>TWA ${fd1(c.twa,0)}°</small>${fin(c.awa) ? `<small>AWA ${fd1(c.awa,0)}°</small>` : ''}<small>${c.n} s${phCount(H.X, c.ii) ? ` · <span class="cam">${phCount(H.X, c.ii)} ph</span>` : ''}</small></td>`; }).join('') + '</tr>';
   }
@@ -2142,7 +2145,7 @@ function bestHTML(B, crit, mode, ref){
   let h = `<div class="tablewrap"><table class="bestt ${mode==='down'?'dn':''}"><thead><tr><th>TWS<span class="u">kn</span></th>${colsU.map(([k,l,u])=>`<th class="${k===ck?'crit':''}">${l}<span class="u">${u||'&nbsp;'}</span></th>`).join('')}</tr></thead><tbody>`;
   for(const r of B){
     const R = rmap ? rmap.get(r.w) : null;
-    h += `<tr><td>${r.w} to ${r.w+1} <span class="secs">${r.n} s</span></td>` + colsU.map(([k,,,d])=>{
+    h += `<tr><td>${twsLab(r.w)} <span class="secs">${r.n} s</span></td>` + colsU.map(([k,,,d])=>{
       let sm = `<small>avg ${fd1(r[k+'All'], d)}</small>`;
       if(R && fin(R[k]) && fin(r[k])) sm = `<small>history ${fd1(R[k], d)}</small>`;
       return `<td class="${k===ck?'crit':''}"><b>${fd1(r[k], d)}</b>${sm}</td>`; }).join('') + `</tr>`;
@@ -2265,7 +2268,7 @@ function phView(j){ PH.cur = j; const it = PH.sorted[j];
 function openCell(C){
   const list = cellPhotos(C.X, C.ii);
   PH = {X: C.X, col: C.col, list, byTime: false, cur: null, rv: C.vk==='g' ? C.X.rvg : C.X.rvi};
-  $('phTitle').textContent = `TWS ${C.w} to ${C.w+1} kn · ${KCOL[C.col].l} ${fd1(C.k, C.dd)} to ${fd1(C.k+C.bin, C.dd)}°`;
+  $('phTitle').textContent = `TWS ${twsLab(C.w)} kn · ${KCOL[C.col].l} ${fd1(C.k, C.dd)} to ${fd1(C.k+C.bin, C.dd)}°`;
   $('phSub').textContent = `${C.mode==='up' ? 'Upwind' : 'Downwind'} · table coloured by ${C.vk==='g' ? 'VMG_geo' : 'VMG instruments'} · ${C.ii.length} s of data · ${list.length} photo${list.length===1?'':'s'} · first = highest 10-second VMG`;
   phGrid(); $('phModal').hidden = false; $('phModal').scrollTop = 0;
 }
@@ -2340,12 +2343,17 @@ function makeDays(practice, raceDays, trainFrom){
   return out;
 }
 const EVENTS = [
+  // 2026: eventi con soli daily report dal log di bordo (niente analisi KML). Practice race il primo giorno, poi 4 giorni di regata.
+  {y:2026, tz:'Atlantic/Canary', id:'calero-2026', name:'Calero Marinas, Lanzarote', logOnly:true, days: makeDays('2026-02-04', 4)},      // 4–8 Feb
+  {y:2026, tz:'Europe/Rome', id:'puntaldia-2026', name:'Puntaldia, Sardinia', logOnly:true, days: makeDays('2026-04-22', 4)},          // 22–26 Apr
+  {y:2026, tz:'Europe/Stockholm', id:'marstrand-2026', name:'Marstrand, Sweden', logOnly:true, days: makeDays('2026-06-24', 4)},       // 24–28 Jun
+  {y:2026, tz:'Europe/London', id:'cowes-2026', name:'Cowes - Worlds', tags:['worlds'], logOnly:true, days: makeDays('2026-09-23', 4)}, // 23–27 Sep, World Championship
   {y:2026, tz:'Europe/Madrid', id:'cartagena-2026', name:'Cartagena, Spain', days: makeDays('2026-11-11', 4)},                       // Race Day 4 = 15 Nov
   {y:2027, tz:'America/Antigua', id:'antigua-1-2027', name:'Antigua 1st', days: makeDays('2027-01-27', 4, '2027-01-23')},               // 27–31 Jan, Falmouth Marina; si naviga dal sabato 23
   {y:2027, tz:'America/Antigua', id:'antigua-2-2027', name:'Antigua 2nd', days: makeDays('2027-03-03', 4)},                             // 3–7 Mar, Nelson's Dockyard
   {y:2027, tz:'Europe/Rome', id:'sardinia-mr-2027', name:'Sardinia Match Race', days: makeDays(null)},                             // date non ancora note
   {y:2027, tz:'Europe/Stockholm', id:'marstrand-2027', name:'Marstrand, Sweden', days: makeDays('2027-08-04', 4)},                       // 4–8 Aug
-  {y:2027, tz:'Europe/Rome', id:'porto-cervo-2027', name:'Porto Cervo - Worlds', days: makeDays('2027-09-21', 5)},                   // 21–26 Sep, World Championship
+  {y:2027, tz:'Europe/Rome', id:'porto-cervo-2027', name:'Porto Cervo - Worlds', tags:['worlds'], days: makeDays('2027-09-21', 5)},                   // 21–26 Sep, World Championship
   {y:2027, tz:'Atlantic/Canary', id:'las-palmas-2027', name:'La Palma, Canary Islands', days: makeDays('2027-11-03', 4)},                // 3–7 Nov, Marina La Palma
 ];
 const YEARS = [...new Set(EVENTS.map(e=>e.y))];
@@ -2443,16 +2451,16 @@ function renderHome(){
   } else if(!ev){
     h = `<div class="racegrid">${EVENTS.filter(e=>String(e.y)===y).map(E=>{ const n = M.races.filter(r=>inPlace(r.p, E.id)).length, nl = M.logs.filter(l=>inPlace(l.p, E.id)).length;
       const rd = E.days.filter(d=>d.date && !/^training/.test(d.id)), when = rd.length ? `${new Date(rd[0].date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric', month:'short', timeZone:'UTC'})} – ${new Date(rd[rd.length-1].date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric', month:'short', timeZone:'UTC'})}` : 'Dates to be confirmed';
-      return folderCard(`${y}/${E.id}`, E.name, nRaces(n) + (nl ? ` · ${nl} daily report${nl===1?'':'s'}` : ''), 'Event · ' + when); }).join('')}</div>`;
+      return folderCard(`${y}/${E.id}`, E.name, E.logOnly ? (nl ? `${nl} daily report${nl===1?'':'s'}` : 'Daily reports · no onboard log yet') + (n ? ` · ${nRaces(n)}` : '') : nRaces(n) + (nl ? ` · ${nl} daily report${nl===1?'':'s'}` : ''), 'Event · ' + when); }).join('')}</div>`;
   } else if(!dy){
     h = `<div class="racegrid">${daysOf(ev).map(D=>{ const n = M.races.filter(r=>inPlace(r.p, ev, D.id)).length, nl = M.logs.filter(l=>inPlace(l.p, ev, D.id)).length;
-      return folderCard(`${y}/${ev}/${D.id}`, D.name, nRaces(n) + (nl ? ' · daily report' : ''), D.date ? new Date(D.date+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}) : 'Day'); }).join('')}</div>`;
+      return folderCard(`${y}/${ev}/${D.id}`, D.name, (evById(ev)||{}).logOnly && !n ? (nl ? 'Daily report' : 'No onboard log yet') : nRaces(n) + (nl ? ' · daily report' : ''), D.date ? new Date(D.date+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short', timeZone:'UTC'}) : 'Day'); }).join('')}</div>`;
   } else if(isData){
     h = dataDay(M, ev, dy, sub);
   } else {
     const rs = M.races.filter(r=>inPlace(r.p, ev, dy)).sort((a,b)=>String(a.e.date).localeCompare(String(b.e.date)));
     const ls = M.logs.filter(l=>inPlace(l.p, ev, dy));
-    h = (rs.length || ls.length) ? `<div class="racegrid">${rs.map(r=>card(r.e, r.local)).join('')}${ls.map(l=>dailyCard(l.l)).join('')}</div>` : '<div class="note">Empty: no race or onboard data in this day yet.</div>';
+    h = (rs.length || ls.length) ? `<div class="racegrid">${rs.map(r=>card(r.e, r.local)).join('')}${ls.map(l=>dailyCard(l.l)).join('')}</div>` : ((evById(ev)||{}).logOnly ? '<div class="note">No onboard log for this day yet. The owner adds it with “Load log clean” (or “Load history” for several days): the daily report appears here.</div>' : '<div class="note">Empty: no race or onboard data in this day yet.</div>');
   }
   $('raceGrid').innerHTML = h;
   $('homeTitle').textContent = isData ? 'All data' : 'Races';
@@ -2616,7 +2624,7 @@ async function checkFiles(){
 const isMissing = p => !!(S.chk && S.chk.get(p)===false);
 
 /* ===================== Riconoscimento automatico della cartella e conferma ===================== */
-const KW = [['cartagena','cartagena'],['antigua','antigua'],['sardinia','sardinia'],['sardegna','sardinia'],['match race','sardinia'],['marstrand','marstrand'],['porto cervo','porto-cervo'],['worlds','porto-cervo'],['las palmas','las-palmas'],['la palma','las-palmas'],['canary','las-palmas'],['canarie','las-palmas']];
+const KW = [['cartagena','cartagena'],['antigua','antigua'],['sardinia','sardinia'],['sardegna','sardinia'],['match race','sardinia'],['marstrand','marstrand'],['porto cervo','porto-cervo'],['worlds','worlds'],['world champ','worlds'],['calero','calero'],['lanzarote','calero'],['puntaldia','puntaldia'],['cowes','cowes'],['solent','cowes'],['las palmas','las-palmas'],['la palma','las-palmas'],['canary','las-palmas'],['canarie','las-palmas']];
 const dayIdx = (e, id) => daysOf(e).findIndex(d=>d.id===id);
 function datedItems(){ // tutto ciò che ha già una cartella e una data
   const out = [];
@@ -2632,7 +2640,7 @@ function detectPlace(text, date){
   const cal = dateToPlace(k); if(cal) return {p: cal, why: `From the event schedule: ${fmt(k)} is ${dayById(cal.d).name} of ${evById(cal.e).name}.`};
   // evento: dal nome nel file, altrimenti dai dati vicini (±10 giorni)
   let ev = null, why = '';
-  for(const [w, key] of KW) if(t.includes(w)){ const c = EVENTS.filter(E=>E.id.includes(key)); ev = (c.find(E=>E.y===y && items.some(x=>x.p.e===E.id && Math.abs(Date.parse(x.date)-Date.parse(k)) < 10*864e5)) || c.find(E=>E.y===y) || c[0] || null); if(ev){ why = `Event recognised from the file name (“${w}”)`; break; } }
+  for(const [w, key] of KW) if(t.includes(w)){ const c = EVENTS.filter(E=>E.id.includes(key) || (E.tags||[]).includes(key)); ev = (c.find(E=>E.y===y && items.some(x=>x.p.e===E.id && Math.abs(Date.parse(x.date)-Date.parse(k)) < 10*864e5)) || c.find(E=>E.y===y) || c[0] || null); if(ev){ why = `Event recognised from the file name (“${w}”)`; break; } }
   if(!ev){ const near = items.filter(x=>Math.abs(Date.parse(x.date)-Date.parse(k)) < 10*864e5).sort((a,b)=>Math.abs(Date.parse(a.date)-Date.parse(k)) - Math.abs(Date.parse(b.date)-Date.parse(k)))[0]; if(near){ ev = evById(near.p.e); why = `Event from the data of the nearby days (${fmt(near.date)})`; } }
   if(!ev) return {p: {...S.dest}, why: 'Folder not recognised: check it.'};
   // giorno: dalla distanza in giorni da una data già nota dello stesso evento
