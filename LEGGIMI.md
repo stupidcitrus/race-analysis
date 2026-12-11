@@ -1,4 +1,4 @@
-# Race Analysis 44Cup Cartagena · Phi!Number — sito con più regate
+# Race Analysis 44Cup Cartagena · Phi!Number® — sito con più regate
 
 ```
 index.html                                           l'app
@@ -75,21 +75,39 @@ Se scegli il file sbagliato, la web app lo scarta e ti dice quale pulsante usare
 
 **All data** mostra, con le stesse cartelle, tutto quello che il sito usa: per ogni regata la cartella con i kml caricati e le tracce delle barche, i log completi (partenze), i giorni del database (log puliti) con i nomi dei file, e in "Not assigned" i giorni dello storico senza evento. La pagina si aggiorna da sola a ogni caricamento. Per renderla visibile a tutti, carica anche `files.json` insieme agli altri file dell'Export.
 
-## Stato del mare
-
-Nei log puliti la colonna **SeaState** indica lo stato del mare: `flat water`, `chop` o `wavy`. La web app la legge sia con Load log clean sia con Load history. Il daily report ha tre parti: **Today**, **History** (tutto il database) e **History with similar sea state**, cioè le stesse tabelle calcolate solo sui dati con lo stesso stato del mare del giorno. Se un giorno contiene più stati del mare, vale quello più frequente.
-
 ## Archivio completo dei log
 
 Ogni log caricato (Load log raw, Load log clean, Load history) viene conservato per intero, con **tutte le colonne**, un valore al secondo, in `data/logs/raw-AAAA-MM-GG.json.gz` e `data/logs/clean-AAAA-MM-GG.json.gz` (compressi: circa 2 MB per un log completo, 0.7 MB per uno pulito). Si pubblicano insieme agli altri file con Publish. In **All data**, nella cartella del giorno, ogni archivio ha **Download** e **Delete**. Così le analisi future potranno usare qualsiasi colonna senza ricaricare i file.
 
-## Le due VMG del daily report
+## Daily report: intervalli, replay e target
 
-Il daily report mostra due tabelle affiancate:
-- **VMG instruments**: la VMG degli strumenti di bordo;
-- **VMG_geo**: l'asse del vento è la bisettrice tra la rotta GPS media (COG) di un lato e quella del lato successivo sull'altro bordo; VMG_geo = SOG × cos(COG − asse). Non usa il vento degli strumenti, quindi include lo scarroccio.
+Il daily report di un giorno mostra in alto la **lista degli intervalli** (orario, titolo, condizioni). Cliccandone uno si apre la sua analisi:
+- **testata**: titolo, numeri principali (durata, TWS, boat speed, TWA, AWA, heel, TTAB) e i setting dell'albero e delle vele (V1, D1, D2, Rake, Jib, Spi, Main, Battens, Choke);
+- **Today**: il replay della regata con lo slider (Charisma in rosso, le altre barche in grigio) e la tabella **Data by wind range**: righe ogni 2 nodi da 4 a 30 kn (il TWS di ogni secondo è la media dei 5 secondi intorno), colonne TTAB, Rudder, Heel, SOG, COG, Heading, Boat speed, TWA, AWA, Forestay. Cliccando il nome di una colonna la si sceglie per il confronto con lo storico; con ‹ › o trascinandola la si sposta (TWS resta fissa);
+- **Vote beat**: chiunque apra il sito può votare **Save for target** o **Discard** (al primo voto scrive il suo nome);
+- **History**: una tabella per ogni intervallo del database dei target con lo stesso stato del mare, la stessa andatura (bolina / poppa) e fasce di vento in comune, anche di altri eventi o di giorni precedenti dello stesso evento: TWS, il dato scelto (target, oggi, differenza) e i setting di quell'intervallo, in rosso quelli diversi da oggi.
 
-Nella tabella 1 ogni casella mostra boat speed e TWA; il colore segue la VMG (la casella più scura e riquadrata di ogni riga è quella con la VMG più alta). Bolina in rosso, poppa in blu.
+**Da dove vengono i dati.** Nessun file nuovo da caricare: i valori al secondo vengono dal database del daily report (`history.json`), la posizione GPS di Charisma dall'archivio del log (`logs/clean-AAAA-MM-GG.json.gz`), le altre barche dalle regate pubblicate per quella data (Load KML). I pulsanti di caricamento sono quelli di sempre.
+
+**Cosa fa solo il proprietario (pulsante Admin, con la password).**
+1. **+ Add interval**: titolo, orario di inizio e fine (ora locale della località), stato del mare (dal log o scelto a mano) e setting. **Edit** e **Delete** sotto il titolo di ogni intervallo.
+2. Sotto Vote beat vede i **risultati dei voti** (quanti e chi) e decide con **Add to the target database** se l'intervallo entra nei target.
+3. Poi **Publish**: vengono pubblicati `intervals.json` (intervalli e setting) e `targets.json` (database dei target).
+
+**Foto di bordo.** Con **Load photos** si sceglie la cartella delle foto del giorno: muovendo lo slider del replay compare la foto di quel secondo (cliccandola si ingrandisce). Le foto restano sul computer, non vengono pubblicate.
+
+## Voti, note ed email delle 23:59: aggiornare lo script Google (una volta sola)
+
+Sotto **Vote beat** chiunque può votare (**Save for target** / **Discard**) e scrivere commenti o correzioni in **Send notes**. Voti e note vanno allo stesso script Google del crew survey (stesso indirizzo). Ogni sera alle **23:59** lo script manda a arancina@phi-number.com un'email con i voti e le note della giornata, e per ogni intervallo votato il totale dei voti. Se nella giornata non è arrivato nulla, l'email lo dice. Nella parte admin del sito vedi comunque i risultati in ogni momento.
+
+Per attivarlo:
+1. Apri lo script su script.google.com, sostituisci tutto il codice con quello di `invio-automatico.gs` e salva.
+2. In **Project Settings** (ingranaggio) controlla che il **Time zone** sia il tuo (es. `(GMT+01:00) Zurich`): le 23:59 sono in quel fuso.
+3. Esegui una volta **setupDailyEmail** (accetta le autorizzazioni che chiede): attiva l'email di ogni sera.
+4. Facoltativo: esegui **testDaily** per ricevere subito un'email di prova.
+5. **Deploy › Manage deployments**, matita sul deployment esistente, **Version: New version**, **Deploy**. L'indirizzo resta lo stesso, quindi nel sito non va cambiato nulla.
+
+Finché lo script non è aggiornato, nella parte admin compare “The vote results could not be read” e voti e note non arrivano. Il crew survey continua a funzionare come prima.
 
 ## Caricare: il flusso automatico
 

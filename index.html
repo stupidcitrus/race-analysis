@@ -22,6 +22,7 @@ h1,h2,h3{font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;font-weig
 .wrap{max-width:1240px;margin:0 auto;padding:36px 48px 90px}
 .brandbar{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--rule)}
 .brandbar .mark{font-size:17px;font-weight:400;letter-spacing:-0.045em}
+.brandbar .mark sup,.reg{font-size:.55em;vertical-align:super;letter-spacing:0;margin-left:1px}
 .brandbar .meta,.eyebrow{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin:44px 0 30px}
 header.top h1{font-size:64px;line-height:1;letter-spacing:-0.055em}
@@ -256,62 +257,85 @@ table.files .muted{color:var(--muted)}
 .dayhead{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--ink);padding:0 0 8px;margin:0 0 4px}
 .racecard.dailycard .rt{color:var(--accent)}
 .racecard.dailycard:hover .rt{color:var(--ink)}
-.dctl{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:0 0 14px}
-.dctl .lbl{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:4px}
-.dctl .grp{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
-.dpart{margin:34px 0 0}
-.dpart > h3{font-size:30px;font-weight:200;letter-spacing:-0.03em;margin:0 0 4px}
-.dpart > .dsub{font-size:13px;color:var(--muted);margin:0 0 22px}
-.dtbl{margin:0 0 34px}
-.dtbl h4{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;margin:0 0 6px}
-.dtbl .dcap{font-size:13px;color:#333;margin:0 0 12px;max-width:900px}
-table.heat{border-collapse:separate;border-spacing:3px;font-variant-numeric:tabular-nums;font-size:13px;margin-left:-3px}
-table.heat th{font-weight:400;color:#333;font-size:12px;white-space:nowrap;padding:6px 8px;text-align:center}
-table.heat th.rh{text-align:left;padding-left:0}
-table.heat th.ax{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-align:left}
-table.heat td{min-width:52px;height:34px;text-align:center;background:#f6f6f6;padding:0 6px}
-table.heat td.best{outline:2px solid var(--ink);outline-offset:-2px;font-weight:500}
-table.heat td.na{background:#fafafa}
-table.heat td small{display:block;font-size:10px;opacity:.75}
-table.heat td[data-cell]{cursor:pointer} table.heat td[data-cell]:hover{box-shadow:inset 0 0 0 2px var(--accent)}
-table.heat td .cam{font-weight:600}
 .phstat{font-size:12px;color:var(--muted)} .phstat b{color:var(--ink);font-weight:500}
 .phstat select{font:400 12px Inter,sans-serif;border:0;border-bottom:1px solid var(--line);background:transparent;padding:2px 0;margin-left:4px}
 #phModal{place-items:stretch;overflow:auto;background:#fff}
 #phModal .phbox{max-width:1280px;margin:0 auto;padding:28px 28px 40px;width:100%}
 #phModal .phhead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
 #phModal h3{font-size:26px;margin:6px 0 4px} #phModal .phsub{font-size:13px;color:var(--muted)}
-.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.phgrid figure{margin:0;cursor:pointer} .phgrid img{width:100%;aspect-ratio:2576/2254;object-fit:cover;background:#eee;display:block}
-.phgrid figure:hover img{outline:2px solid var(--accent);outline-offset:-2px}
-.phgrid figcaption,.phview .cap{font-size:11px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums;line-height:1.5} .phgrid figcaption b,.phview .cap b{color:var(--ink);font-weight:500}
 .phview{display:flex;flex-direction:column;align-items:center;gap:10px} .phview img{max-width:100%;max-height:78vh;display:block}
-.phview .nav{display:flex;gap:10px;align-items:center}
-table.bestt{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;min-width:640px;width:100%}
-table.bestt th{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-align:right;padding:8px 12px;border-bottom:1px solid var(--ink);vertical-align:bottom;white-space:nowrap}
-table.bestt th .u{display:block;font-size:10px;color:var(--muted);letter-spacing:0;text-transform:none;font-weight:400}
-table.bestt th:first-child,table.bestt td:first-child{text-align:left;padding-left:0}
-table.bestt td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-table.bestt td b{font-weight:500;font-size:15px}
-table.bestt td small{display:block;color:var(--muted);font-size:11px}
-table.bestt td small.up{color:var(--green)} table.bestt td small.dn{color:var(--accent)}
-table.bestt th.crit,table.bestt td.crit{background:#fdf3f1}
-table.bestt.dn th.crit,table.bestt.dn td.crit{background:#eef3fa}
-.pair{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
-.pair .half{flex:1 1 440px;min-width:0}
-.ptitle{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px}
-.ptitle .muted{text-transform:none;letter-spacing:0;font-weight:300;color:var(--muted)}
-.pair table.bestt{min-width:0;font-size:12px}
-.pair table.bestt th{font-size:10px;letter-spacing:.04em;padding:6px 4px;white-space:normal}
-.pair table.bestt td{padding:6px 4px}
-.pair table.bestt td b{font-size:13px}
-.pair table.bestt td small{font-size:10px}
-.pair table.heat td{min-width:46px;font-size:12px}
-.pair table.heat td small{white-space:nowrap;font-size:9px}
-.pair table.heat th{font-size:11px;line-height:1.2}
-table.bestt td.n{color:var(--muted);font-size:12px}
-table.bestt td .secs{font-size:11px;color:var(--muted);margin-left:4px}
-.dnote{font-size:12px;color:var(--muted);margin-top:8px;max-width:900px}
+
+
+/* ---- Daily report: intervalli, tracker, target, voti ---- */
+#daily{--soft:#f4f4f2;--accbg:#fcebe8;--blue:#2d5fa8;--green:#1f7a45;--water:#eef1f3}
+.dr-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:14px}
+.dr-h{font-size:34px;font-weight:300;margin:0;line-height:1.1}
+.dr-meta{font-size:14px;color:var(--muted);margin-top:4px}
+.dr-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dr-phst{font-size:12px;color:var(--muted);margin:6px 0 0;text-align:right}
+.dr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:18px}
+.dr-ivc{text-align:left;background:#fff;border:0;border-top:3px solid var(--line);padding:12px 2px 10px;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:3px}
+.dr-ivc:hover{border-top-color:var(--ink)} .dr-ivc[aria-current="true"]{border-top-color:var(--accent)} .dr-ivc[aria-current="true"] .t{color:var(--accent)}
+.dr-ivc .tm{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums} .dr-ivc .t{font-size:18px;font-weight:500;line-height:1.25} .dr-ivc .m{font-size:13px;color:var(--muted)}
+.dr-ivc .tg{align-self:flex-start;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);padding:1px 6px;margin-top:3px}
+.dr-empty{background:var(--soft);padding:16px 18px;color:var(--muted);font-size:14px;grid-column:1/-1}
+.dr-hint{font-size:12px;color:var(--muted)}
+.dr-link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}.dr-link:hover{color:var(--accent)}
+.dr-head{border-top:1px solid var(--line);margin-top:22px;padding-top:22px}
+.dr-arow{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.dr-title{font-size:38px;font-weight:300;line-height:1.08;margin:4px 0;letter-spacing:-.015em}
+.dr-cond{font-size:15px}
+.dr-kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin-top:20px}
+.dr-kpis>div{border-top:1px solid var(--ink);padding-top:8px} .dr-kpis .kv{font-size:32px;font-weight:300;line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums} .dr-kpis .kv span{font-size:13px;color:var(--muted);margin-left:3px}
+.dr-sets{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;margin-top:16px}
+.dr-sets>div{background:var(--soft);padding:8px 10px} .dr-sets .sv{font-size:19px;font-weight:500;overflow-wrap:anywhere}
+.dr-band{padding-bottom:30px;margin-top:26px}
+.dr-bandh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:12px 0 10px;border-bottom:3px solid var(--ink);margin-bottom:16px}
+.dr-bandh .bt{font-size:30px;font-weight:600;letter-spacing:-.01em} .dr-bandh .bs{font-size:14px;color:var(--muted)}
+.dr-today .dr-bandh{border-bottom-color:var(--accent)} .dr-today .bt{color:var(--accent)}
+.dr-hist{background:var(--soft);padding:6px 18px 24px}
+.dr-trk{background:var(--water)} .dr-trk canvas{display:block;width:100%;height:clamp(300px,52vh,520px)}
+.dr-tctl{display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.dr-tctl input[type=range]{flex:1;min-width:200px;accent-color:var(--accent)}
+.dr-tctl select{font:400 14px Inter,sans-serif;border:0;border-bottom:1px solid var(--line);background:transparent;padding:4px 0}
+.dr-tctl .tm{font-size:20px;font-weight:500;min-width:92px;font-variant-numeric:tabular-nums}
+.dr-ro{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.7;font-variant-numeric:tabular-nums} .dr-ro b{color:var(--ink);font-weight:600;font-size:16px;margin-right:2px}
+.dr-photo{margin-top:10px;display:flex;gap:12px;align-items:flex-end} .dr-photo img{width:min(320px,60%);cursor:zoom-in;display:block}
+.dr-t1h{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:28px} .dr-t1h h3{font-size:22px;font-weight:500;margin:0}
+.dr-seg{display:flex} .dr-seg .btn+.btn{border-left:0}
+.dr-scroll{overflow-x:auto;margin-top:10px}
+table.dr-t{border-collapse:collapse;width:100%;font-size:17px;font-variant-numeric:tabular-nums}
+table.dr-t th,table.dr-t td{padding:11px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+table.dr-t th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;vertical-align:bottom;border-bottom:2px solid var(--ink);color:var(--ink)}
+table.dr-t .u{font-weight:400;text-transform:none;color:var(--muted);letter-spacing:0}
+table.dr-t .fix{text-align:left} table.dr-t td.fix b{font-size:18px;font-weight:600}
+table.dr-t .n{display:block;font-size:11px;color:var(--muted);font-weight:400}
+table.dr-t tbody tr:hover td{background:#fafafa}
+table.dr-t th.mv{cursor:pointer;user-select:none} table.dr-t th.mv:hover{color:var(--accent)} table.dr-t th.dragover{box-shadow:inset 3px 0 0 var(--accent)}
+table.dr-t th.sel{color:var(--accent);border-bottom-color:var(--accent)} table.dr-t td.sel{background:var(--accbg)!important;font-weight:600}
+table.dr-t .mvb{display:none;gap:3px;justify-content:flex-end;margin-top:5px} table.dr-t th.sel .mvb{display:flex}
+table.dr-t .mvb button{font:600 13px Inter,sans-serif;border:1px solid var(--accent);background:#fff;color:var(--accent);width:26px;height:24px;cursor:pointer;padding:0} table.dr-t .mvb button:disabled{opacity:.3;cursor:default}
+table.dr-t .tk{font-size:11px;color:var(--muted);font-weight:500} table.dr-t tr.sp td{border-bottom:0}
+table.dr-t td.up{color:var(--blue)} table.dr-t td.dn{color:var(--accent)}
+table.dr-t td.setc{text-align:center;vertical-align:middle;font-weight:500;border-left:1px solid var(--line)} table.dr-t th.seth{text-align:center}
+table.dr-t th.seth.first,table.dr-t td.setc.first{border-left:2px solid var(--ink)} table.dr-t td.setc.diff{background:var(--accbg);color:var(--accent)} table.dr-t tbody tr:hover td.setc{background:inherit}
+.dr-vote{margin-top:28px;border-top:1px solid var(--line);padding-top:16px} .dr-vote h3{font-size:22px;font-weight:500;margin:0 0 12px}
+.btn.dr-go{border-color:var(--green);color:var(--green);min-width:180px} .btn.dr-go:hover,.btn.dr-go.on{background:var(--green);color:#fff}
+.btn.dr-no{border-color:var(--accent);color:var(--accent);min-width:140px} .btn.dr-no:hover,.btn.dr-no.on{background:var(--accent);color:#fff}
+.dr-notes{margin-top:16px;max-width:720px} .dr-notes label{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.dr-notes textarea{width:100%;font:400 15px/1.5 Inter,sans-serif;border:1px solid var(--line);padding:10px 12px;resize:vertical;background:#fff;color:var(--ink)} .dr-notes textarea:focus{outline:none;border-color:var(--ink)} .dr-notes .dr-row{margin-top:8px}
+.dr-res{margin-top:16px;background:var(--soft);padding:14px 16px} .dr-res .dr-row{margin-top:12px}
+.dr-bar{display:flex;height:10px;margin-top:8px;background:#ddd} .dr-bar .g{background:var(--green)} .dr-bar .r{background:var(--accent)}
+.dr-cnt{display:flex;gap:22px;margin-top:6px;font-size:15px} .dr-cnt .g{color:var(--green)} .dr-cnt .r{color:var(--accent)} .dr-cnt b{font-size:22px;font-weight:600;margin-right:4px}
+.dr-varl{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:14px} .dr-varl .vn{font-size:26px;font-weight:500;color:var(--accent)} .dr-varl .vu{font-size:15px;color:var(--muted);margin-right:10px}
+.dr-tcs{display:grid;gap:18px} .dr-tc{background:#fff;padding:18px 20px 20px} .dr-tc h4{font-size:20px;font-weight:500;margin:4px 0 2px}
+.dr-form{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 18px;margin-top:8px}
+.dr-form label{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dr-form label input,.dr-form label select{text-transform:none;letter-spacing:0;font:400 16px Inter,sans-serif;color:var(--ink);border:0;border-bottom:1px solid var(--ink);padding:7px 0;background:transparent;width:100%}
+.dr-form .w2{grid-column:span 2} .dr-form .w6{grid-column:1/-1}
+.dr-err{color:var(--accent);font-size:13px;min-height:1.4em;margin:8px 0}
+@media (max-width:900px){.dr-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.dr-sets{grid-template-columns:repeat(5,minmax(0,1fr))}.dr-title{font-size:30px}}
+@media (max-width:560px){.dr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dr-sets{grid-template-columns:repeat(3,minmax(0,1fr))}.dr-arow{flex-direction:column}.dr-form{grid-template-columns:repeat(2,minmax(0,1fr))}.dr-form .w2{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -378,9 +402,39 @@ table.bestt td .secs{font-size:11px;color:var(--muted);margin-left:4px}
   </form>
 </div>
 <div class="modal" id="phModal" hidden><div class="phbox">
-  <div class="phhead"><div><div class="eyebrow">Onboard photos</div><h3 id="phTitle">Photos</h3><div class="phsub" id="phSub"></div></div><div class="arow"><button class="btn small" type="button" id="phSort">Sort by time</button><button class="btn small" type="button" id="phClose">Close</button></div></div>
+  <div class="phhead"><div><div class="eyebrow">Onboard photos</div><h3 id="phTitle">Photos</h3><div class="phsub" id="phSub"></div></div><div class="arow"><button class="btn small" type="button" id="phClose">Close</button></div></div>
   <div id="phBody"></div>
 </div></div>
+<div class="modal" id="drFormModal" hidden>
+  <div class="modalbox" style="width:min(760px,94vw);max-height:92vh;overflow:auto">
+    <div class="eyebrow">Daily report · owner</div>
+    <h3 id="drFormT">New interval</h3>
+    <p id="drFormHint"></p>
+    <form id="drForm" autocomplete="off">
+      <div class="dr-form">
+        <label class="w6">Title<input name="title" required placeholder="e.g. R2 · first beat · fast"></label>
+        <label class="w2">From (local)<input name="from" type="time" step="1" required></label>
+        <label class="w2">To (local)<input name="to" type="time" step="1" required></label>
+        <label class="w2">Sea state<select name="sea"><option value="auto">From the log</option><option value="1">Flat water</option><option value="2">Chop</option><option value="3">Wavy</option></select></label>
+        <div class="w6 eyebrow" style="border-top:1px solid var(--line);padding-top:10px">Rig and sails</div>
+        <label>V1<input name="V1"></label><label>D1<input name="D1"></label><label>D2<input name="D2"></label>
+        <label>Rake<input name="Rake"></label><label>Jib<input name="Jib"></label><label>Spi<input name="Spi"></label>
+        <label>Main<input name="Main"></label><label>Battens<input name="Battens"></label><label>Choke<input name="Choke"></label>
+      </div>
+      <div class="dr-err" id="drErr"></div>
+      <div class="arow"><button class="btn" type="button" id="drCancel">Cancel</button><button class="btn dark" type="submit" id="drSubmit">Add interval</button></div>
+    </form>
+  </div>
+</div>
+<div class="modal" id="drNameModal" hidden>
+  <div class="modalbox">
+    <div class="eyebrow">Vote beat</div>
+    <h3>Your name</h3>
+    <p>So votes and notes can be told apart. Asked only once.</p>
+    <form id="drNameForm"><input id="drNameIn" autocomplete="name" maxlength="30" required style="width:100%" aria-label="Your name">
+      <div class="arow"><button class="btn" type="button" id="drNameCancel">Cancel</button><button class="btn dark" type="submit">Vote</button></div></form>
+  </div>
+</div>
 <div class="modal" id="hsModal" hidden>
   <div class="modalbox">
     <div class="eyebrow">Load history</div>
@@ -408,7 +462,7 @@ table.bestt td .secs{font-size:11px;color:var(--muted);margin-left:4px}
   </div>
 </div>
 <div class="wrap">
-  <div class="brandbar"><span class="mark">Phi<span class="acc">!</span>Number</span><span class="meta">Race analysis · Sailing performance</span></div>
+  <div class="brandbar"><span class="mark">Phi<span class="acc">!</span>Number<sup>®</sup></span><span class="meta">Race analysis · Sailing performance</span></div>
   <header class="top">
     <div>
       <h1>Race Analysis<span class="acc">.</span><br><span class="h1sub">44Cup Charisma</span></h1>
@@ -462,12 +516,17 @@ table.bestt td .secs{font-size:11px;color:var(--muted);margin-left:4px}
   </section>
 
   <section class="home" id="daily" hidden>
-    <div class="sechead"><h2><span class="num">DR</span><span id="drTitle">Daily report</span></h2><span class="sub" id="drSub"></span></div>
-    <div class="dctl">
-      <span class="grp"><span class="lbl">Point of sail</span><button class="btn small" data-dr="mode" data-v="up">Upwind</button><button class="btn small" data-dr="mode" data-v="down">Downwind</button></span>
-      <span class="grp"><span class="lbl">Photos</span><button class="btn small" id="phBtn" type="button">Load photos</button><span class="phstat" id="phStat"></span></span>
-      <input type="file" id="phFolder" webkitdirectory directory multiple hidden>
+    <div class="dr-top">
+      <div><h2 class="dr-h" id="drTitle">Daily report</h2><div class="dr-meta" id="drSub"></div></div>
+      <div class="dr-row">
+        <button class="btn small" id="phBtn" type="button" title="Onboard photos: they stay on this computer">Load photos</button>
+        <button class="btn small" id="drAdmin" type="button">Admin</button>
+        <button class="btn small dark" id="drAdd" type="button" hidden>+ Add interval</button>
+      </div>
     </div>
+    <div class="dr-phst"><span class="phstat" id="phStat"></span></div>
+    <input type="file" id="phFolder" webkitdirectory directory multiple hidden>
+    <div class="dr-list" id="drList"></div>
     <div id="drBody"></div>
   </section>
 
@@ -547,7 +606,7 @@ table.bestt td .secs{font-size:11px;color:var(--muted);margin-left:4px}
         <li>The start line is approximated: perpendicular to the leg-1 axis, level with the most advanced boat at the gun.</li>
       </ul>
     </details>
-    <footer class="foot"><span>Phi!Number</span><span>info@phi-number.com</span></footer>
+    <footer class="foot"><span>Phi<span class="acc">!</span>Number<span class="reg">®</span></span><span>info@phi-number.com</span></footer>
   </main>
 </div>
 
@@ -652,59 +711,6 @@ function parseKML(text, fileName){
     throw new Error(hasLine ? `${fileName}: the track has no timestamps, which are needed to compute speeds` : `${fileName}: no track found`);
   }
   return boats;
-}
-
-/* ===================== Regata demo (simulata) ===================== */
-function rng(seed){ let s=seed>>>0; return ()=>{ s=(Math.imul(s,1664525)+1013904223)>>>0; return s/4294967296; }; }
-function makeDemo(){
-  const R = rng(11);
-  const names = ['Charisma','Aleph','Artemis','Black Star','Peninsula','Aqua','Gemera','Nika','Wow!'];
-  const TWD = 217, L = 1150, LEGS = 4, lat0 = 57.8862, lon0 = 11.5185;
-  const gun = Date.parse('2026-06-22T09:05:00Z');
-  const th = TWD*D2R, kx = 111320*Math.cos(lat0*D2R), ky = 110540;
-  const shift = t => 6*Math.sin(2*Math.PI*t/560 + 0.7) + 2.5*Math.sin(2*Math.PI*t/170);
-  return names.map((name, bi) => {
-    const skill = name==='Charisma' ? 0.24 : (R()-0.5)*0.55, xs = -150 + 300*R(), late = 1 + R()*8, ph = R()*6.28;
-    const pref = R()<0.5 ? -1 : 1, tackPref = R();
-    const loop = t => [xs + 165 + 50*Math.sin(t/30+ph), -190 + 30*Math.cos(t/24+ph)];
-    const A = -78, PA = loop(A);
-    const t=[], lat=[], lon=[];
-    let x=0, y=0, leg=1, tack=-1, side=1, man=0, hn=0, fin_t=null, h=0;
-    const push = (tt) => {
-      const E = y*Math.sin(th) + x*Math.cos(th), N = y*Math.cos(th) - x*Math.sin(th);
-      t.push(gun + tt*1000); lat.push(lat0 + (N + (R()-0.5)*1.2)/ky); lon.push(lon0 + (E + (R()-0.5)*1.2)/kx);
-    };
-    for(let tt=-210; tt<=3000; tt++){
-      if(tt < A){ [x,y] = loop(tt); push(tt); continue; }
-      if(tt < late){ const s = Math.pow((tt-A)/(late-A), 1.25); x = PA[0] + (xs-PA[0])*s; y = PA[1] + (0-PA[1])*s; push(tt); continue; }
-      const w = shift(tt); hn = hn*0.9 + (R()-0.5)*1.6;
-      let v;
-      if(fin_t !== null){
-        if(tt - fin_t > 75) break;
-        h += (R()-0.5)*10; v = 1.1;
-      } else if(leg % 2 === 1){
-        const lay = Math.max(25, (L - y)*Math.tan(43*D2R));
-        const bL = pref<0 ? 300 : 140, bR = pref>0 ? 300 : 140;
-        if(tack<0 && x <= -Math.min(bL, lay)){ tack = 1; man = 9; }
-        else if(tack>0 && x >= Math.min(bR, lay)){ tack = -1; man = 9; }
-        h = w + tack*(41.5 + tackPref*2) + hn;
-        v = (6.9 + skill + (R()-0.5)*0.25) * 0.5144;
-        if(y >= L - 4){ leg++; side = R()<0.5 ? 1 : -1; man = 7; }
-      } else {
-        const lay = Math.max(25, y*Math.tan(31*D2R));
-        const bL = pref<0 ? 250 : 150, bR = pref>0 ? 250 : 150;
-        if(side>0 && x <= -Math.min(bL, lay)){ side = -1; man = 7; }
-        else if(side<0 && x >= Math.min(bR, lay)){ side = 1; man = 7; }
-        h = 180 + w + side*31 + hn;
-        v = (8.5 + skill*1.3 + (R()-0.5)*0.35) * 0.5144;
-        if(y <= 4){ if(leg >= LEGS){ fin_t = tt; } else { leg++; tack = R()<0.6 ? -1 : 1; man = 9; } }
-      }
-      if(man > 0){ v *= 0.6; man--; }
-      x += v*Math.sin(h*D2R); y += v*Math.cos(h*D2R);
-      push(tt);
-    }
-    return {name, t, lat, lon};
-  });
 }
 
 /* ===================== Analisi ===================== */
@@ -1031,7 +1037,7 @@ function loadBoats(boats, source, preset){
   boats.forEach(b=>{ if(!b.color){ while(usedC.has(PALETTE[pi % PALETTE.length]) && pi < 40) pi++; b.color = PALETTE[pi++ % PALETTE.length]; } });
   S.raw = boats; S.source = source; S.hidden = new Set(); resetChartSel(); S.defaultSel = true;
   preset = preset || {};
-  S.title = preset.title || (source==='demo' ? 'Simulated demo race' : 'Uploaded tracks');
+  S.title = preset.title || 'Uploaded tracks';
   S.opt = {gun: preset.gun ?? NaN, twd: preset.twd ?? NaN, legs: preset.legs ?? +$('legs').value, marksLL: preset.marksLL || null};
   S.map.edit = false; if(typeof paintMarkBtns==='function') setTimeout(paintMarkBtns, 0);
   const ch = boats.find(b=>/charisma/i.test(b.name));
@@ -1777,7 +1783,6 @@ async function handleFiles(files){
   if(ans.publish) await autoPublish();
 }
 $('file').addEventListener('change', e=>{ handleFiles(e.target.files); e.target.value=''; });
-const demoPreset = {gun: Date.parse('2026-06-22T09:05:00Z'), twd: 217, legs: 4};
 
 
 function clearView(){ setPlaying(false); S.raw=[]; S.an=null; S.source=null; S.local=null; goHome(); }
@@ -1859,7 +1864,7 @@ function download(name, obj){
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
   setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
-function paintExport(){ $('exportBtn').hidden = !(unlocked && (S.raw.length || S.onbDirty || S.histDirty || S.filesDirty || S.indexDirty || (S.delPaths && S.delPaths.size))); }
+function paintExport(){ $('exportBtn').hidden = !(unlocked && (S.raw.length || S.onbDirty || S.histDirty || S.filesDirty || S.indexDirty || S.ivDirty || (S.delPaths && S.delPaths.size))); }
 async function saveRace(){ S.local = {title:S.title}; S.curId = 'local'; goTo('#local'); paintPageCrumbs('race', raceShortT(S.title) + ' (not published yet)', S.localPlace); { const p = S.localPlace; setPath(p ? ['races', String(evById(p.e).y), p.e, p.d, 'local'] : ['races','none','none','local']); } paintExport(); setStatus($('status').textContent + ' Not published yet: press "Publish".'); }
 function saveMeta(){ paintExport(); }
 async function saveOnboard(){ paintExport(); setStatus($('status').textContent + ' To publish it, press "Publish".'); }
@@ -1891,6 +1896,11 @@ async function buildExport(){
     for(const [name, A] of S.arch) EXP.push({name, desc: `Whole ${A.meta.kind} log of ${A.meta.date} (${A.meta.cols} columns, ${A.meta.rows} s, ${fmtSize(A.meta.size)})`, bin: A.bytes, hist:true, arch:name});
     EXP.push({name: 'logs.json', desc: 'List of the days in the database and of the archived logs', obj: {days: histIndexFromMap(), archive: S.archIdx}, hist:true});
   }
+  if(S.ivDirty && DR.ivals){
+    const nI = Object.values(DR.ivals).reduce((t,a)=>t+a.length, 0);
+    EXP.push({name:'intervals.json', desc:`Daily report intervals with their settings (${nI} interval${nI===1?'':'s'})`, obj:{v:1, days:DR.ivals}, iv:true});
+    EXP.push({name:'targets.json', desc:`Target database (${DR.tgts.length} interval${DR.tgts.length===1?'':'s'} saved for target)`, obj:{v:1, targets:DR.tgts}, iv:true});
+  }
   return EXP;
 }
 $('exportBtn').addEventListener('click', ()=>requireUnlock(async ()=>{
@@ -1916,6 +1926,7 @@ $('exFolder').addEventListener('click', async ()=>{
       if(f.arch) S.arch.delete(f.arch);
       if(f.reg) S.filesDirty = false;
       if(f.name==='races.json') S.indexDirty = false;
+      if(f.iv) S.ivDirty = false;
     }
     $('exFolderMsg').textContent = `Saved ${EXP.length} file${EXP.length>1?'s':''} in the folder “${dir.name}”. Now upload them to the data folder on GitHub.`;
   }catch(err){
@@ -1930,6 +1941,7 @@ $('exList').addEventListener('click', e=>{
   if(f.name==='onboard.json') S.onbDirty = false;
   if(f.reg) S.filesDirty = false;
   if(f.name==='races.json') S.indexDirty = false;
+  if(f.iv && EXP.filter(x=>x.iv).every(x=>!$('exok'+EXP.indexOf(x)).hidden)) S.ivDirty = false;
   if(f.hist && EXP.filter(x=>x.hist).every((x,j)=>!$('exok'+EXP.indexOf(x)).hidden)) S.histDirty = false;
 });
 $('exClose').addEventListener('click', ()=>{ $('exModal').hidden = true; setStatus('Upload the downloaded files to the data folder on GitHub: after a few minutes the race appears on the home page.'); });
@@ -1942,7 +1954,8 @@ const LGC = {
   tws:['True Wind Speed','=TWS'], twa:['True Wind Angle','=TWA'], awa:['Apparent Wind Angle','=AWA'], bsp:['Boat Speed','=BS','=BSP','=Boat Speed'], vmg:['Velocity Made Good','=VMG'],
   tab:['Keel Trim Tab Angle','=TTAB','=TAB','=Trim Tab'], rud:['Rudder Angle','=RUD','=Rudder'], heel:['Heel','=HEEL'], fst:['Forestay','=FST','=Forestay'],
   rot:['Rate of Turn','=ROT'], tim:['Race Timer'], md:['=Andatura','=Mode'], seg:['=Tratto','=Segment','=Leg'], race:['=Regata','=Race'], sea:['=SeaState','=Sea State','=Sea_State','=Sea','=Mare','=Stato mare'],
-  sog:['Speed Over Ground','=SOG'], cog:['Course Over Ground','=COG'], hdg:['Heading','=HDG','=Heading'], cur:['Tide Rate','=Current Speed','=Current'], curd:['Tide Set','=Current Direction','=Current Set']
+  sog:['Speed Over Ground','=SOG'], cog:['Course Over Ground','=COG'], hdg:['Heading','=HDG','=Heading'], cur:['Tide Rate','=Current Speed','=Current'], curd:['Tide Set','=Current Direction','=Current Set'],
+  lat:['GPS Position latitude','=Lat','=Latitude'], lon:['GPS Position longitude','=Lon','=Longitude']
 };
 const HK = ['tws','twa','awa','bsp','vmg','tab','rud','heel','fst','md','seg','sea','sog','cog','hdg','cur','curd'], HSC = {tws:10,twa:10,awa:10,bsp:10,vmg:100,tab:100,rud:10,heel:10,fst:100,md:1,seg:1,sea:1,sog:100,cog:10,hdg:10,cur:100,curd:10};
 // stato del mare scritto nel log pulito: 1 flat water, 2 chop, 3 wavy
@@ -1950,8 +1963,8 @@ const SEA = {1:'Flat water', 2:'Chop', 3:'Wavy'};
 const seaCode = t => { const a = String(t||'').trim().toLowerCase(); if(!a) return null; if(/flat|piatt|calm/.test(a)) return 1; if(/chop|chopp|corto/.test(a)) return 2; if(/wav|onda|swell|mosso/.test(a)) return 3; return null; };
 // stato del mare prevalente in un giorno
 function daySea(d){ const c = {}; (d.sea||[]).forEach(v=>{ if(v!=null) c[v] = (c[v]||0)+1; }); const k = Object.keys(c).sort((a,b)=>c[b]-c[a])[0]; return k ? +k : null; }
-S.phList = []; S.phIdx = new Map(); S.phOff = 'auto'; S.cells = [];
-S.hist = null; S.histIdx = []; S.histDirty = false; S.dr = {date:null, mode:'up', sec:{t:{acol:'tab', asub:'all', crit:'vmg'}, h:{acol:'tab', asub:'all', crit:'vmg'}, s:{acol:'tab', asub:'all', crit:'vmg'}}};
+S.phList = []; S.phIdx = new Map(); S.phOff = 'auto';
+S.hist = null; S.histIdx = []; S.histDirty = false; S.dr = {date:null};
 function findCols(head){
   const idx = {}, ms = {}, H = head.map(h=>h.trim()), L = H.map(h=>h.toLowerCase());
   for(const k in LGC){ idx[k] = -1;
@@ -2026,173 +2039,331 @@ async function loadHistory(){
   return S.hist;
 }
 function histIndexFromMap(){ return [...S.hist.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(d=>({date:d.date, n:d.n, src:d.src, sea:daySea(d), event:d.event||null, day:d.day||null, files:d.files||[]})); }
-// --- calcoli
-const KCOL = {tab:{l:'Keel trim tab', u:'°', bin:1, fold:true}, rud:{l:'Rudder angle', u:'°', bin:1, fold:true}, heel:{l:'Heel', u:'°', bin:2, fold:true}};
-// ---- VMG_geo: asse del vento dalla rotta GPS di due lati consecutivi (bisettrice tra la rotta media di un lato
-// e quella del lato vicino sull'altro bordo); VMG_geo = SOG × cos(COG − asse). Non usa TWD né TWA degli strumenti.
 const D2Rg = Math.PI/180, nrm = a => ((a%360)+360)%360, adiff = (a,b) => ((a-b+540)%360)-180;
-const cmeanA = arr => { let s=0, c=0; for(const a of arr){ s += Math.sin(a*D2Rg); c += Math.cos(a*D2Rg); } return nrm(Math.atan2(s, c)/D2Rg); };
-function geoAxes(d, sel){
-  // lati: stesso Tratto del file (o tratto continuo sullo stesso bordo); per ogni lato: rotta media, bordo, regata, istante medio
-  const legs = [], of = new Map(); let cur = null;
-  const race = i => d.seg && d.seg[i]!=null ? Math.floor(d.seg[i]/10000) : 0;
-  for(const i of sel){ const tk = d.twa[i] > 0 ? 1 : -1, sg = d.seg && d.seg[i]!=null ? d.seg[i] : null;
-    const prev = cur ? cur.idx[cur.idx.length-1] : -1;
-    if(!cur || tk!==cur.tk || (sg!=null ? sg!==cur.sg : d.t[i]-d.t[prev] > 10) || race(i)!==cur.race){ cur = {tk, sg, race: race(i), idx: []}; legs.push(cur); }
-    cur.idx.push(i); of.set(i, cur); }
-  legs.forEach(L=>{ const c = L.idx.map(i=>d.cog ? d.cog[i] : null).filter(v=>v!=null); L.cog = c.length >= 10 ? cmeanA(c) : null; L.tm = d.t[L.idx[L.idx.length>>1]]; });
-  legs.forEach((L,k)=>{ if(L.cog==null) return; const bis = [];
-    for(const dir of [-1, 1]) for(let j=k+dir; j>=0 && j<legs.length; j+=dir){ const M = legs[j]; if(M.race!==L.race) break; if(M.tk!==L.tk && M.cog!=null){ bis.push(nrm(L.cog + adiff(M.cog, L.cog)/2)); break; } }
-    L.axis = bis.length ? cmeanA(bis) : null; });
-  return of;
-}
-function drSamples(days, mode, sea){
-  // campioni dell'andatura scelta, con medie su 10 s ("tratti") calcolate dentro ogni tratto del file
-  const S2 = {t:[], tws:[], twa:[], awa:[], bsp:[], vmg:[], gv:[], tab:[], rud:[], heel:[], fst:[], rvi:[], rvg:[], rb:[], ra:[], geo:0};
-  for(const d of days){
-    const n = d.t.length, sel = [];
-    for(let i=0;i<n;i++){ if(sea && (!d.sea || d.sea[i]!==sea)) continue; const md = d.md ? d.md[i] : null, a = Math.abs(d.twa[i]); const up = md!=null ? md===1 : a < 90; if(mode==='up' ? up : !up) sel.push(i); }
-    // mure ripiegate: solo per le variabili che nel file cambiano segno da un bordo all'altro (es. trim tab B&G, timone)
-    const fold = {};
-    for(const k of ['tab','rud','heel']){ let sp=0, np=0, sm=0, nm=0; for(const i of sel){ const v = d[k][i]; if(v==null) continue; if(d.twa[i] > 0){ sp+=v; np++; } else { sm+=v; nm++; } }
-      const mp = np ? sp/np : 0, mm = nm ? sm/nm : 0; fold[k] = (np && nm && mp*mm < 0) ? {p: Math.sign(mp), m: Math.sign(mm)} : null; }
-    // VMG_geo
-    const LEG = geoAxes(d, sel), gvA = {};
-    for(const i of sel){ const L = LEG.get(i); if(!L || L.axis==null || !d.sog || d.sog[i]==null || d.cog[i]==null) continue; gvA[i] = d.sog[i]*Math.cos(adiff(d.cog[i], L.axis)*D2Rg); }
-    // gruppi continui: stesso tratto e senza buchi oltre 3 s
-    const runs = []; let run = [];
-    for(const i of sel){ const j = run.length ? run[run.length-1] : -1; if(j>=0 && (d.t[i]-d.t[j] > 3 || (d.seg && d.seg[i]!==d.seg[j]))){ runs.push(run); run = []; } run.push(i); }
-    if(run.length) runs.push(run);
-    for(const R of runs){
-      let lo = 0, hi = 0, si = 0, sg = 0, cg = 0, sb = 0, sa = 0, c = 0;
-      for(let q=0;q<R.length;q++){
-        const i = R[q], t = d.t[i];
-        while(hi < R.length && d.t[R[hi]] <= t+4){ const j = R[hi]; si += d.vmg[j]; if(gvA[j]!=null){ sg += gvA[j]; cg++; } sb += d.bsp[j]; sa += Math.abs(d.twa[j]); c++; hi++; }
-        while(d.t[R[lo]] < t-5){ const j = R[lo]; si -= d.vmg[j]; if(gvA[j]!=null){ sg -= gvA[j]; cg--; } sb -= d.bsp[j]; sa -= Math.abs(d.twa[j]); c--; lo++; }
-        const fv = k => { const v = d[k][i]; if(v==null) return null; const F = fold[k]; return F ? v*(d.twa[i] > 0 ? F.p : F.m) : v; };
-        S2.t.push(d.t[i]); S2.tws.push(d.tws[i]); S2.twa.push(Math.abs(d.twa[i])); S2.awa.push(d.awa && d.awa[i]!=null ? Math.abs(d.awa[i]) : null); S2.bsp.push(d.bsp[i]); S2.vmg.push(d.vmg[i]); S2.gv.push(gvA[i]!=null ? gvA[i] : null); if(gvA[i]!=null) S2.geo++;
-        S2.tab.push(fv('tab')); S2.rud.push(fv('rud')); S2.heel.push(fv('heel')); S2.fst.push(d.fst[i]);
-        S2.rvi.push(si/c); S2.rvg.push(cg ? sg/cg : null); S2.rb.push(sb/c); S2.ra.push(sa/c);
-      }
-    }
-  }
-  return S2;
-}
-// fasce di vento del daily report (kn): 5–8, 8–10, 10–12, 12–14, 14–16, 16–18, oltre 18. Sotto 5 kn i dati non entrano nelle tabelle.
-const TWB = [5, 8, 10, 12, 14, 16, 18];
-const twsLab = w => { const j = TWB.indexOf(w); return j < TWB.length-1 ? `${w} to ${TWB[j+1]}` : `${w}+`; };
-function twsBins(X){ const b = new Map(); X.tws.forEach((w,i)=>{ if(w==null || w < TWB[0]) return; let k = TWB[0]; for(const x of TWB) if(w >= x) k = x; if(!b.has(k)) b.set(k, []); b.get(k).push(i); }); return [...b.entries()].filter(([,a])=>a.length >= 30).sort((p,q)=>p[0]-q[0]); }
-const avgOf = (arr, ii) => { let s=0, c=0; for(const i of ii){ const v = arr[i]; if(v!=null && fin(v)){ s+=v; c++; } } return c ? s/c : NaN; };
-const pctl = (a, p) => { const b = a.filter(v=>v!=null && fin(v)).sort((x,y)=>x-y); return b.length ? b[Math.min(b.length-1, Math.floor(b.length*p))] : NaN; };
-// passo delle colonne scelto dai dati: 6–10 colonne tra il 5° e il 95° percentile (valori interi → passo minimo 1)
-function autoBin(vals){
-  const v = vals.filter(x=>x!=null && fin(x)); if(v.length < 10) return 1;
-  const r = pctl(v, 0.95) - pctl(v, 0.05), ints = v.every(x=>Math.abs(x-Math.round(x)) < 1e-6);
-  const C = [0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10].filter(b=>!ints || b >= 1);
-  return C.find(b=>r/b <= 9) || C[C.length-1];
-}
-// tabella 1: celle con boat speed e TWA; colore e riquadro dalla VMG (strumenti 'i' o geo 'g')
-function heatData(X, col, sub, mode, bin, vk){
-  const V = vk==='g' ? X.gv : X.vmg, RV = vk==='g' ? X.rvg : X.rvi;
-  const cfg = Object.assign({}, KCOL[col], {bin: bin || autoBin(X[col])}), rows = twsBins(X), out = [];
-  for(const [w, ii0] of rows){
-    const ii = vk==='g' ? ii0.filter(i=>X.gv[i]!=null) : ii0; if(ii.length < 30) continue;
-    let use = ii;
-    if(sub==='best'){ const thr = pctl(ii.map(i=>RV[i]), 0.75); use = ii.filter(i=>RV[i]!=null && RV[i] >= thr); }
-    const cells = new Map();
-    for(const i of use){ const v = X[col][i]; if(v==null) continue; const k = Math.floor(v/cfg.bin)*cfg.bin; if(!cells.has(k)) cells.set(k, []); cells.get(k).push(i); }
-    const m = new Map(); for(const [k, a] of cells) if(a.length >= (sub==='best' ? 8 : 15)) m.set(k, {v: avgOf(V, a), bsp: avgOf(X.bsp, a), twa: avgOf(X.twa, a), awa: avgOf(X.awa, a), n: a.length, ii: a});
-    if(m.size) out.push({w, m, n: use.length});
-  }
-  out.bin = cfg.bin; out.X = X; out.vk = vk; return out;
-}
-// tabella 2: medie nel 10% dei tratti migliori secondo il criterio
-function bestData(X, crit, mode){
-  const rows = twsBins(X), out = [];
-  for(const [w, ii0] of rows){
-    const key = crit==='vmgg' ? X.rvg : crit==='vmg' ? X.rvi : crit==='bsp' ? X.rb : X.ra;
-    const ii = ii0.filter(i=>key[i]!=null && fin(key[i])); if(ii.length < 30) continue;
-    const desc = crit==='twa' ? mode==='down' : true;   // TWA: più stretto di bolina, più largo di poppa
-    const srt = ii.slice().sort((a,b)=> desc ? key[b]-key[a] : key[a]-key[b]);
-    const best = srt.slice(0, Math.max(10, Math.round(ii.length*0.10)));
-    const r = {w, n: ii.length}; for(const k of ['bsp','vmg','gv','twa','awa','tab','rud','heel','fst']){ r[k] = avgOf(X[k], best); r[k+'All'] = avgOf(X[k], ii); }
-    out.push(r);
-  }
-  return out;
-}
-// --- tabelle
-const fd1 = (v, d=1) => { if(!fin(v)) return '–'; const t = v.toFixed(d); return +t===0 ? t.replace('-','') : t.replace('-','−'); };
-function heatHTML(H, col, mode, vk){
-  if(!H.length) return `<div class="note">${vk==='g' ? 'No VMG_geo here (the log needs SOG / COG and both tacks), or not enough data.' : `No ${esc(KCOL[col].l.toLowerCase())} data in these logs, or not enough data for this table.`}</div>`;
-  const cfg = KCOL[col], bin = H.bin || cfg.bin, dd = bin < 0.25 ? 1 : bin < 1 ? (bin===0.25 ? 2 : 1) : 0; const keys = [...new Set(H.flatMap(r=>[...r.m.keys()]))].sort((a,b)=>a-b);
-  const lab = k => `${fd1(k, dd)}<br>${fd1(k+bin, dd)}`, rgb = mode==='down' ? '31,79,153' : '218,59,37';
-  let h = `<div class="tablewrap"><table class="heat"><thead><tr><th class="ax rh">TWS (kn) ↓</th><th class="ax" colspan="${keys.length}">${esc(cfg.l)} (${cfg.u}) →</th></tr><tr><th class="rh"></th>${keys.map(k=>`<th>${lab(k)}</th>`).join('')}</tr></thead><tbody>`;
-  for(const r of H){
-    const vals = [...r.m.values()].map(x=>x.v).filter(fin), lo = Math.min(...vals), hi = Math.max(...vals);
-    h += `<tr><th class="rh">${twsLab(r.w)}</th>` + keys.map(k=>{ const c = r.m.get(k); if(!c) return '<td class="na"></td>';
-      const f = hi>lo ? (c.v-lo)/(hi-lo) : 1, bg = `rgba(${rgb},${(0.08+0.72*f).toFixed(2)})`, fg = f > 0.7 ? '#fff' : '#111';
-      return `<td class="${c.v===hi?'best':''}" style="background:${bg};color:${fg}" data-cell="${S.cells.push({X:H.X, ii:c.ii, w:r.w, k, bin, dd, col, mode, vk})-1}" title="VMG ${fd1(c.v,2)} kn · ${c.n} s of data · click for the photos">${fd1(c.bsp,1)}<small>TWA ${fd1(c.twa,0)}°</small>${fin(c.awa) ? `<small>AWA ${fd1(c.awa,0)}°</small>` : ''}<small>${c.n} s${phCount(H.X, c.ii) ? ` · <span class="cam">${phCount(H.X, c.ii)} ph</span>` : ''}</small></td>`; }).join('') + '</tr>';
-  }
-  return h + '</tbody></table></div>';
-}
-function bestHTML(B, crit, mode, ref){
-  if(!B.length) return `<div class="note">${crit==='vmgg' ? 'No VMG_geo here (the log needs SOG / COG and both tacks), or not enough data.' : 'Not enough data for this table.'}</div>`;
-  const cols = [['bsp','Boat speed','kn',1],['vmg','VMG instr.','kn',2],['gv','VMG_geo','kn',2],['twa','TWA','°',0],['awa','AWA','°',0],['rud','Rudder','°',1],['tab','Trim tab','°',1],['heel','Heel','°',0],['fst','Forestay','',2]];
-  const ck = crit==='vmgg' ? 'gv' : crit==='vmg' ? 'vmg' : crit==='bsp' ? 'bsp' : 'twa';
-  const has = k => B.some(r=>fin(r[k])) || (ref && ref.some(r=>fin(r[k])));
-  const colsU = cols.filter(([k])=>has(k));
-  const rmap = ref ? new Map(ref.map(r=>[r.w, r])) : null;
-  let h = `<div class="tablewrap"><table class="bestt ${mode==='down'?'dn':''}"><thead><tr><th>TWS<span class="u">kn</span></th>${colsU.map(([k,l,u])=>`<th class="${k===ck?'crit':''}">${l}<span class="u">${u||'&nbsp;'}</span></th>`).join('')}</tr></thead><tbody>`;
-  for(const r of B){
-    const R = rmap ? rmap.get(r.w) : null;
-    h += `<tr><td>${twsLab(r.w)} <span class="secs">${r.n} s</span></td>` + colsU.map(([k,,,d])=>{
-      let sm = `<small>avg ${fd1(r[k+'All'], d)}</small>`;
-      if(R && fin(R[k]) && fin(r[k])) sm = `<small>history ${fd1(R[k], d)}</small>`;
-      return `<td class="${k===ck?'crit':''}"><b>${fd1(r[k], d)}</b>${sm}</td>`; }).join('') + `</tr>`;
-  }
-  return h + '</tbody></table></div>';
-}
 function drDays(){ return S.hist ? [...S.hist.values()] : []; }
-function renderDaily(){
-  const st = S.dr, today = S.hist && S.hist.get(st.date), all = drDays(); S.cells = []; paintPhStat();
-  document.querySelectorAll('[data-dr="mode"]').forEach(b=>b.setAttribute('aria-pressed', String(st.mode===b.dataset.v)));
-  const dl = new Date(st.date+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
-  $('drTitle').textContent = 'Daily report · ' + dl;
-  const hrs = s => s >= 3600 ? (s/3600).toFixed(1)+' h' : Math.round(s/60)+' min';
-  const histS = all.reduce((t,d)=>t+d.n, 0);
-  $('drSub').textContent = `${today ? hrs(today.n) : 'no'} of data today${today && daySea(today) ? ' · sea state: ' + SEA[daySea(today)] : ''} · history: ${all.length} day${all.length===1?'':'s'}, ${hrs(histS)}`;
-  if(!today){ $('drBody').innerHTML = '<div class="note">No onboard log for this day yet. The owner adds it with "Load log clean".</div>'; return; }
-  const XT = drSamples([today], st.mode), XH = drSamples(all, st.mode);
-  const noGeo = all.filter(d=>!(d.sog && d.sog.some(v=>v!=null) && d.cog && d.cog.some(v=>v!=null))).map(d=>d.date).sort();
-  const seaT = daySea(today), XS = seaT ? drSamples(all, st.mode, seaT) : null;
-  const simDays = seaT ? all.filter(d=>(d.sea||[]).some(v=>v===seaT)) : [], simS = seaT ? all.reduce((t,d)=>t+(d.sea||[]).filter(v=>v===seaT).length, 0) : 0;
-  const pos = st.mode==='up' ? 'upwind' : 'downwind';
-  // comandi e testi di ogni sezione (Today, History, Similar sea state): ognuna ha i suoi
-  const ctlA = k => { const o = st.sec[k]; return `<div class="dctl"><span class="grp"><span class="lbl">Columns</span>${Object.entries(KCOL).map(([c,v])=>`<button class="btn small" data-sec="${k}" data-dr="acol" data-v="${c}" aria-pressed="${o.acol===c}">${v.l}</button>`).join('')}</span></div>`; };
-  const ctlB = k => { const o = st.sec[k]; return `<div class="dctl"><span class="grp"><span class="lbl">Best by</span>${[['vmg','VMG'],['vmgg','VMG_geo'],['twa','TWA'],['bsp','Boat speed']].map(([c,l])=>`<button class="btn small" data-sec="${k}" data-dr="crit" data-v="${c}" aria-pressed="${o.crit===c}">${l}</button>`).join('')}</span></div>`; };
-  const capA = k => { const o = st.sec[k]; return `Each cell: <b>boat speed</b> (kn) and, below, TWA, AWA and seconds of data, for each wind range and ${KCOL[o.acol].l.toLowerCase()}, ${pos}, all the data (every second in the log is included). The colour follows the <b>VMG</b>: in each row the darkest cell (outlined) has the highest VMG.${S.phList.length ? ' <b>Click a cell</b> to see the onboard photos taken in those seconds.' : ' Load the onboard photos (“Load photos”) to open them by clicking a cell.'}`; };
-  const capB = k => { const c = st.sec[k].crit; return `For each wind range, the average values in the 10% of 10-second stretches with ${c==='vmg' ? 'the highest VMG (instruments)' : c==='vmgg' ? 'the highest VMG_geo' : c==='bsp' ? 'the highest boat speed' : (st.mode==='up' ? 'the narrowest TWA' : 'the widest TWA')}, ${pos}.`; };
-  const pair = (l, r) => `<div class="pair"><div class="half">${l}</div><div class="half">${r}</div></div>`;
-  const block = (k, X, XR, smallTxt) => { const o = st.sec[k], bin = autoBin(X[o.acol]);
-    const t1 = pair(`<div class="ptitle">VMG instruments</div>${heatHTML(heatData(X, o.acol, o.asub, st.mode, bin, 'i'), o.acol, st.mode, 'i')}`,
-                    `<div class="ptitle">VMG_geo <span class="muted">· wind axis from the GPS courses of two consecutive legs</span></div>${heatHTML(heatData(X, o.acol, o.asub, st.mode, bin, 'g'), o.acol, st.mode, 'g')}`);
-    const t2 = bestHTML(bestData(X, o.crit, st.mode), o.crit, st.mode, XR ? bestData(XR, o.crit, st.mode) : null);
-    return `<div class="dtbl"><h4>1 · Boat speed and TWA by wind and ${esc(KCOL[o.acol].l.toLowerCase())}, coloured by VMG</h4><div class="dcap">${capA(k)}</div>${ctlA(k)}${t1}</div>
-      <div class="dtbl"><h4>2 · Settings at the best ${o.crit==='vmg' ? 'VMG' : o.crit==='vmgg' ? 'VMG_geo' : o.crit==='bsp' ? 'boat speed' : 'TWA'}</h4><div class="dcap">${capB(k)} ${smallTxt}</div>${ctlB(k)}${t2}</div>`; };
-  $('drBody').innerHTML = `
-    <div class="dpart"><h3>Today</h3><div class="dsub">Onboard log of ${esc(dl)} · data used as loaded (straight segments only) · upwind / downwind from the file (Andatura column) or from TWA · values that change sign with the tack are folded to the same sign</div>
-      ${noGeo.length ? `<div class="note" style="margin:-6px 0 18px;border-left:2px solid var(--accent);padding-left:12px">VMG_geo needs SOG and COG, but ${noGeo.includes(st.date) ? '<b>this day</b>' : ''}${noGeo.includes(st.date) && noGeo.length > 1 ? ' and ' : ''}${noGeo.filter(x=>x!==st.date).length ? `<b>${noGeo.filter(x=>x!==st.date).length} day${noGeo.filter(x=>x!==st.date).length===1?'':'s'} of the history</b>` : ''} ${noGeo.length===1?'was':'were'} saved in the database before VMG_geo existed, without them. Load ${noGeo.length===1?'its':'their'} cleaned log again (“Load log clean” or “Load history”) and press “Publish”: the days are replaced and VMG_geo appears. Days: ${noGeo.join(', ')}.</div>` : ''}
-      <div class="dnote" style="margin:-10px 0 22px">Two VMGs side by side. <b>VMG instruments</b>: the boat's own VMG. <b>VMG_geo</b>: the wind axis is the bisector of the average GPS course (COG) of each leg and of the next leg on the other tack; VMG_geo = SOG × cos(COG − axis). It does not use the instrument wind, so leeway (and the trim tab effect on it) is included. ${XT.geo ? '' : '<b>This log has no SOG / COG: VMG_geo is not available.</b>'}</div>
-      ${block('t', XT, XH, 'Big number = today; small = the same value in the history.')}
-    </div>
-    <div class="dpart"><h3>History</h3><div class="dsub">All ${all.length} day${all.length===1?'':'s'} in the database (${hrs(histS)} of data), this day included</div>
-      ${block('h', XH, null, 'Small number = average over all the seconds in that wind range.')}
-    </div>
-    <div class="dpart"><h3>History with similar sea state${seaT ? ' · ' + esc(SEA[seaT]) : ''}</h3>${!seaT ? '<div class="note">This day has no sea state in its log (SeaState column: flat water, chop or wavy), so there is nothing to compare.</div>' : `<div class="dsub">Only the data marked “${esc(SEA[seaT])}”: ${simDays.length} day${simDays.length===1?'':'s'} (${hrs(simS)} of data), this day included</div>
-      ${block('s', XS, null, 'Small number = average over all the seconds in that wind range.')}`}
-    </div>`;
+/* ===================== Daily report (intervalli, tracker, target, voti) ===================== */
+// Dati del giorno: database del daily report (history.json) + posizione GPS dall'archivio del log (logs/clean-DATA.json.gz).
+// Flotta: regate già pubblicate per quella data. Intervalli e target: data/intervals.json e data/targets.json (con "Publish").
+// Voti: tutti possono votare; vanno allo script Google (VOTE_URL), l'admin legge i risultati da lì.
+const VOTE_URL = 'https://script.google.com/macros/s/AKfycbw9esBmDdGcDVUX0Kbp9ahWkSJlGbVm8AjVnno4DJrzQT45RFLc6bxNdrY-I_85a496Gg/exec';
+const DR_SETS = ['V1','D1','D2','Rake','Jib','Spi','Main','Battens','Choke'];
+const DR_VARS = {
+  tab:{l:'TTAB', u:'°', d:1, fold:true}, rud:{l:'Rudder', u:'°', d:1, fold:true}, heel:{l:'Heel', u:'°', d:1, fold:true},
+  sog:{l:'SOG', u:'kn', d:2}, cog:{l:'COG', u:'°', d:0, dir:true}, hdg:{l:'Heading', u:'°', d:0, dir:true},
+  bsp:{l:'Boat speed', u:'kn', d:2}, twa:{l:'TWA', u:'°', d:1, fold:true}, awa:{l:'AWA', u:'°', d:1, fold:true}, fst:{l:'Forestay', u:'t', d:2}
+};
+const DR_DEFCOLS = ['tab','rud','heel','sog','cog','hdg','bsp','twa','awa','fst'];
+const drStore = { get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+const DR = { day:null, ivals:null, tgts:null, open: drStore.get('phi-dr-open', {}), sel: drStore.get('phi-dr-sel', {}), split: drStore.get('phi-dr-split', false),
+  cols: drStore.get('phi-dr-cols', DR_DEFCOLS), mine: drStore.get('phi-dr-votes', {}), me: drStore.get('phi-dr-me', ''), votes: null, votesErr: '', edit: null, pending: null, trk: null, stats: new Map(), fleet: new Map() };
+if(!Array.isArray(DR.cols) || DR.cols.length!==DR_DEFCOLS.length || !DR_DEFCOLS.every(k=>DR.cols.includes(k))) DR.cols = DR_DEFCOLS.slice();
+S.ivDirty = false;
+const drMean = arr => { let s=0, n=0; for(const v of arr){ if(v==null || !fin(v)) continue; s += v; n++; } return n ? s/n : null; };
+const drCmean = arr => { let s=0, c=0, n=0; for(const a of arr){ if(a==null) continue; s += Math.sin(a*D2Rg); c += Math.cos(a*D2Rg); n++; } return n ? nrm(Math.atan2(s,c)/D2Rg) : null; };
+const drFx = (v, d) => fin(v) ? v.toFixed(d) : '–';
+const drHms = (sec, off) => new Date((sec + off*3600)*1000).toISOString().slice(11,19);
+const drDate = d => new Date(d+'T12:00:00Z').toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+const drCond = st => st ? `${st.mode==='up' ? 'Upwind' : 'Downwind'} · ${st.sea ? SEA[st.sea] : 'sea ?'} · ${st.lo}–${st.hi} kn` : 'no data';
+const drTid = iv => 'iv-'+DR.day.date+'-'+iv.id, drVkey = iv => DR.day.date+'|'+iv.id;
+const drSaved = iv => (DR.tgts||[]).some(T=>T.id===drTid(iv));
+const drIvs = () => (DR.ivals[DR.day.date] = DR.ivals[DR.day.date] || []);
+const drCur = id => drIvs().find(x=>x.id===id);
+function drDirty(){ S.ivDirty = true; paintExport(); }
+
+// ---- caricamento: intervalli, target, posizioni, flotta, voti
+async function drLoadIvals(){
+  if(DR.ivals) return;
+  DR.ivals = {}; DR.tgts = [];
+  try{ const r = await fetch('data/intervals.json', {cache:'no-store'}); if(r.ok){ const v = await r.json(); DR.ivals = v.days || {}; } }catch(e){}
+  try{ const r = await fetch('data/targets.json', {cache:'no-store'}); if(r.ok){ const v = await r.json(); DR.tgts = v.targets || []; } }catch(e){}
 }
-document.addEventListener('click', e=>{ const b = e.target.closest('[data-dr]'); if(!b || $('daily').hidden) return; if(b.dataset.sec) S.dr.sec[b.dataset.sec][b.dataset.dr] = b.dataset.v; else S.dr[b.dataset.dr] = b.dataset.v; renderDaily(); });
+async function drArchive(date){
+  for(const kind of ['clean','raw']){ const name = `logs/${kind}-${date}.json.gz`;
+    try{ let buf = null; if(S.arch.has(name)) buf = S.arch.get(name).bytes; else if(S.archIdx.some(a=>a.name===name)){ const r = await fetch('data/'+name, {cache:'no-store'}); if(r.ok) buf = await r.arrayBuffer(); }
+      if(buf) return JSON.parse(await gunzipText(buf)); }catch(e){ console.error(e); } }
+  return null;
+}
+async function drPositions(d){
+  if(d._pos) return; d._pos = true;
+  const A = await drArchive(d.date); if(!A) return;
+  const {idx} = findCols(A.cols); if(idx.lat<0 || idx.lon<0) return;
+  const ts = []; let p = 0; A.t.forEach(x=>{ p += x; ts.push(p); });
+  const la = new Map(), lo = new Map(); ts.forEach((t,j)=>{ const a = +A.data[idx.lat][j], b = +A.data[idx.lon][j]; if(fin(a) && fin(b) && a && b){ la.set(t, a); lo.set(t, b); } });
+  d.lat = d.t.map(t=>la.has(t) ? la.get(t) : null); d.lon = d.t.map(t=>lo.has(t) ? lo.get(t) : null);
+}
+async function drFleet(date){
+  if(DR.fleet.has(date)) return DR.fleet.get(date);
+  const out = [];
+  for(const e of S.index.filter(x=>dKey(x.date)===date && x.file)){
+    try{ const r = await fetch('data/'+e.file, {cache:'no-store'}); if(!r.ok) continue; const boats = raceFromJson(await r.json());
+      for(const B of boats){ const o = out.find(x=>x.name===B.name), t = B.t.map(v=>v/1000);
+        if(o){ const m = new Map(); o.t.forEach((x,i)=>m.set(x, [o.lat[i], o.lon[i]])); t.forEach((x,i)=>m.set(x, [B.lat[i], B.lon[i]])); const ks = [...m.keys()].sort((a,b)=>a-b); o.t = ks; o.lat = ks.map(k=>m.get(k)[0]); o.lon = ks.map(k=>m.get(k)[1]); }
+        else out.push({name: B.name, me: /charisma/i.test(B.name), t, lat: B.lat, lon: B.lon}); } }catch(err){ console.error(err); }
+  }
+  DR.fleet.set(date, out); return out;
+}
+async function drLoadVotes(){
+  DR.votesErr = '';
+  try{ const r = await fetch(VOTE_URL + '?type=votes&t=' + Date.now()); const v = await r.json(); DR.votes = v.votes || {}; }
+  catch(e){ DR.votes = null; DR.votesErr = 'The vote results could not be read from the Google script: update the script (see LEGGIMI).'; }
+}
+
+// ---- calcoli dell'intervallo
+function drRange(iv){ const d = DR.day, base = Date.parse(d.date+'T00:00:00Z')/1000 - d.off*3600, sec = s => { const [h,m,x] = s.split(':').map(Number); return h*3600 + m*60 + (x||0); }; return [base + sec(iv.from), base + sec(iv.to)]; }
+function drSamples(iv){ const [a,b] = drRange(iv), ii = [], t = DR.day.t; for(let i=0;i<t.length;i++) if(t[i]>=a && t[i]<=b) ii.push(i); return ii; }
+// TWS di ogni secondo = media dei 5 secondi intorno (t−2 … t+2), per togliere i picchi troppo brevi
+function drTws5(ii){ const d = DR.day, pos = new Map(); ii.forEach(i=>pos.set(d.t[i], i));
+  return ii.map(i=>{ let s = 0, n = 0; for(let k=-2;k<=2;k++){ const j = pos.get(d.t[i]+k); if(j!=null && d.tws[j]!=null){ s += d.tws[j]; n++; } } return n ? s/n : null; }); }
+const drBin = w => (w==null || w<4 || w>=30) ? null : 4 + 2*Math.floor((w-4)/2);
+function drStats(iv){
+  const key = DR.day.date+'|'+iv.id+'|'+iv.from+iv.to+iv.sea; if(DR.stats.has(key)) return DR.stats.get(key);
+  const d = DR.day, ii = drSamples(iv); if(!ii.length){ DR.stats.set(key, null); return null; }
+  const w5 = drTws5(ii), groups = new Map();
+  ii.forEach((i,j)=>{ const b = drBin(w5[j]); if(b==null || d.twa[i]==null) return; const tk = d.twa[i] >= 0 ? 's' : 'p';
+    for(const k of [b+'|a', b+'|'+tk]){ if(!groups.has(k)) groups.set(k, {b, tk: k.split('|')[1], ii:[], w:[]}); const G = groups.get(k); G.ii.push(i); G.w.push(w5[j]); } });
+  const agg = G => { const r = {n: G.ii.length, tws: drMean(G.w)};
+    for(const k in DR_VARS){ const V = DR_VARS[k], col = d[k]; if(!col){ r[k] = null; continue; }
+      if(V.dir){ if(G.tk==='a'){ const s = G.ii.filter(i=>d.twa[i]>=0), p = G.ii.filter(i=>d.twa[i]<0); r[k] = {s: s.length ? drCmean(s.map(i=>col[i])) : null, p: p.length ? drCmean(p.map(i=>col[i])) : null}; } else r[k] = drCmean(G.ii.map(i=>col[i])); }
+      else r[k] = drMean(G.ii.map(i=> col[i]==null ? null : (V.fold && G.tk==='a' ? Math.abs(col[i]) : col[i]))); }
+    return r; };
+  const rows = {}, split = {};
+  for(const G of groups.values()){ if(G.tk==='a') rows[G.b] = agg(G); else (split[G.b] = split[G.b] || {})[G.tk] = agg(G); }
+  const bins = Object.keys(rows).map(Number).sort((a,b)=>a-b);
+  if(!bins.length){ DR.stats.set(key, null); return null; }
+  const sc = {}; ii.forEach(i=>{ const v = d.sea && d.sea[i]; if(v!=null) sc[v] = (sc[v]||0)+1; });
+  const seaLog = Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0], sea = iv.sea!=='auto' ? +iv.sea : (seaLog ? +seaLog : null);
+  const up = ii.filter(i=>d.twa[i]!=null && Math.abs(d.twa[i]) < 90).length, mode = up >= ii.length/2 ? 'up' : 'dn';
+  const solid = bins.filter(b=>rows[b].n >= 10), use = solid.length ? solid : bins;
+  const st = {ii, rows, split, bins, sea, seaFromLog: iv.sea==='auto', mode, lo: use[0], hi: use[use.length-1] + 2, t0: d.t[ii[0]], t1: d.t[ii[ii.length-1]]};
+  DR.stats.set(key, st); return st;
+}
+// target con le stesse condizioni: stesso stato del mare, stessa andatura, fasce di vento in comune
+function drMatches(st, selfId){
+  return (DR.tgts||[]).filter(T=>T.id!==selfId && T.sea===st.sea && T.mode===st.mode && T.lo < st.hi && T.hi > st.lo)
+    .map(T=>({T, common: st.bins.filter(b=>T.rows[b])})).filter(x=>x.common.length)
+    .sort((a,b)=>b.common.length - a.common.length || b.T.date.localeCompare(a.T.date));
+}
+function drTgtFrom(iv, st){ return {id: drTid(iv), event: DR.day.event, day: DR.day.dayName, date: DR.day.date, title: iv.title, sea: st.sea, mode: st.mode, lo: st.lo, hi: st.hi, set: Object.assign({}, iv.set), rows: JSON.parse(JSON.stringify(st.rows))}; }
+
+// ---- pagina
+function renderDaily(){
+  const date = S.dr.date, d = S.hist && S.hist.get(date);
+  const dl = new Date(date+'T12:00:00Z').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+  $('drAdd').hidden = !unlocked; $('drAdmin').hidden = unlocked; paintPhStat();
+  if(!d){ DR.day = null; $('drTitle').textContent = 'Daily report · ' + dl; $('drSub').textContent = ''; $('drList').innerHTML = ''; $('drBody').innerHTML = '<div class="note">No onboard log for this day yet. The owner adds it with “Load log clean”.</div>'; drStopTrk(); return; }
+  if(!DR.day || DR.day.date!==date || DR.day.d!==d){ const l = (S.hist ? histIndexFromMap() : S.histIdx).find(x=>x.date===date), p = l ? logPlace(l) : dateToPlace(date), E = p && evById(p.e);
+    DR.day = {d, date, t: d.t, tws: d.tws, twa: d.twa, awa: d.awa, bsp: d.bsp, sog: d.sog, cog: d.cog, hdg: d.hdg, tab: d.tab, rud: d.rud, heel: d.heel, fst: d.fst, sea: d.sea, lat: d.lat, lon: d.lon,
+      event: E ? E.name : 'No event', dayName: p && dayById(p.d) ? dayById(p.d).name : '', off: autoOffH(date).h}; DR.stats.clear(); }
+  const D0 = DR.day, n = D0.t.length;
+  $('drTitle').textContent = 'Daily report · ' + dl;
+  $('drSub').textContent = `${D0.event}${D0.dayName ? ' · ' + D0.dayName : ''} · log ${drHms(D0.t[0], D0.off).slice(0,5)}–${drHms(D0.t[n-1], D0.off).slice(0,5)} local (${offTxt(D0.off)})`;
+  drList();
+}
+function drList(){
+  const list = drIvs();
+  if(!list.length){ $('drList').innerHTML = `<div class="dr-empty">No intervals for this day yet.${unlocked ? ' Add one with “+ Add interval”.' : ''}</div>`; $('drBody').innerHTML = ''; drStopTrk(); return; }
+  const open = list.find(x=>x.id===DR.open[DR.day.date]) || list[0];
+  $('drList').innerHTML = list.map(iv=>{ const st = drStats(iv), v = unlocked && DR.votes ? DR.votes[drVkey(iv)] : null, nv = v ? Object.values(v) : [];
+    return `<button class="dr-ivc" type="button" data-dropen="${esc(iv.id)}" aria-current="${iv===open}"><span class="tm">${esc(iv.from.slice(0,5))} – ${esc(iv.to.slice(0,5))}</span><span class="t">${esc(iv.title)}</span><span class="m">${esc(drCond(st))}</span>${nv.length ? `<span class="m">votes ${nv.filter(x=>x==='target').length} target · ${nv.filter(x=>x==='discard').length} discard</span>` : ''}${drSaved(iv) ? '<span class="tg">Target</span>' : ''}</button>`; }).join('');
+  drAna(open);
+}
+function drCell(r, k){ const V = DR_VARS[k], v = r[k];
+  if(V.dir){ if(v && typeof v==='object') return [v.s!=null ? `<span class="tk">S</span> ${drFx(v.s,0)}` : '', v.p!=null ? `<span class="tk">P</span> ${drFx(v.p,0)}` : ''].filter(Boolean).join('<br>') || '–'; return drFx(v, 0); }
+  return drFx(v, V.d); }
+function drVoteHTML(iv, saved){
+  const mine = DR.mine[drVkey(iv)];
+  let h = `<div class="dr-vote" data-dranchor="vote"><h3>Vote beat</h3><div class="dr-row">
+    <button class="btn dr-go${mine==='target' ? ' on' : ''}" type="button" data-drvote="target" aria-pressed="${mine==='target'}">${mine==='target' ? 'Save for target ✓' : 'Save for target'}</button>
+    <button class="btn dr-no${mine==='discard' ? ' on' : ''}" type="button" data-drvote="discard" aria-pressed="${mine==='discard'}">${mine==='discard' ? 'Discard ✓' : 'Discard'}</button>
+    <span class="dr-hint" id="drVoteMsg">${mine ? `Your vote${DR.me ? ', ' + esc(DR.me) : ''} · click again to cancel` : ''}${DR.me ? ' · <button class="dr-link" type="button" data-drrename>change name</button>' : ''}</span></div>
+    <div class="dr-notes"><label for="drNoteIn">Send notes</label><textarea id="drNoteIn" rows="3" maxlength="2000" placeholder="Comments, corrections, what happened in this interval…"></textarea>
+      <div class="dr-row"><button class="btn small dark" type="button" data-drnote>Send</button><span class="dr-hint" id="drNoteMsg"></span></div></div>`;
+  if(unlocked){ const v = (DR.votes && DR.votes[drVkey(iv)]) || {}, names = Object.keys(v), nT = names.filter(x=>v[x]==='target'), nD = names.filter(x=>v[x]==='discard'), pT = names.length ? nT.length/names.length*100 : 0;
+    h += `<div class="dr-res"><div class="eyebrow">Results · owner</div>
+      ${DR.votesErr ? `<div class="dr-hint">${esc(DR.votesErr)}</div>` : names.length ? `<div class="dr-bar"><span class="g" style="width:${pT}%"></span><span class="r" style="width:${100-pT}%"></span></div>
+      <div class="dr-cnt"><span class="g"><b>${nT.length}</b> Save for target</span><span class="r"><b>${nD.length}</b> Discard</span></div>
+      <div class="dr-hint">${nT.length ? 'Target: ' + nT.map(esc).join(', ') : ''}${nT.length && nD.length ? ' · ' : ''}${nD.length ? 'Discard: ' + nD.map(esc).join(', ') : ''}</div>` : '<div class="dr-hint">No votes yet.</div>'}
+      <div class="dr-row"><button class="btn ${saved ? '' : 'dark'}" type="button" data-dract="save" data-id="${esc(iv.id)}">${saved ? 'In the target database ✓ · Remove' : 'Add to the target database'}</button><span class="dr-hint" id="drSaveMsg">${saved ? 'Other days with the same conditions compare with it.' : 'Your decision, after the votes. Then “Publish”.'}</span></div></div>`; }
+  return h + '</div>';
+}
+function drAna(iv){
+  drStopTrk(); DR.open[DR.day.date] = iv.id; drStore.set('phi-dr-open', DR.open);
+  const D0 = DR.day, st = drStats(iv), saved = drSaved(iv);
+  const kp = st ? (()=>{ const m = (k, abs) => drMean(st.ii.map(i=>D0[k] && D0[k][i]!=null ? (abs ? Math.abs(D0[k][i]) : D0[k][i]) : null));
+    return [['Duration', Math.round((st.t1-st.t0)/60), 'min', 0], ['TWS', m('tws'), 'kn', 1], ['Boat speed', m('bsp'), 'kn', 2], ['TWA', m('twa', true), '°', 0], ['AWA', m('awa', true), '°', 0], ['Heel', m('heel', true), '°', 0], ['TTAB', m('tab', true), '°', 1]]; })() : [];
+  const head = `<div class="dr-head"><div class="dr-arow"><div><div class="eyebrow">${esc(iv.from)} – ${esc(iv.to)} · local time</div><h3 class="dr-title">${esc(iv.title)}</h3>${st ? `<div class="dr-cond">${esc(drCond(st))}${st.sea && !st.seaFromLog ? ' <span class="dr-hint">(sea set by hand)</span>' : ''}</div>` : ''}</div>
+      ${unlocked ? `<div class="dr-row"><button class="btn small" type="button" data-dract="edit" data-id="${esc(iv.id)}">Edit</button><button class="btn small" type="button" data-dract="del" data-id="${esc(iv.id)}">Delete</button></div>` : ''}</div>
+    ${kp.length ? `<div class="dr-kpis">${kp.map(([l,v,u,dd])=>`<div><div class="eyebrow">${l}</div><div class="kv">${drFx(v,dd)}<span>${u}</span></div></div>`).join('')}</div>` : ''}
+    <div class="dr-sets">${DR_SETS.map(k=>`<div><div class="eyebrow">${k}</div><div class="sv">${esc(iv.set[k]||'–')}</div></div>`).join('')}</div></div>`;
+  if(!st){ $('drBody').innerHTML = head + `<div class="dr-empty">No log data in this interval.${unlocked ? ' Check the times with Edit.' : ''}</div>`; return; }
+  const sel = DR_VARS[DR.sel[drVkey(iv)]] ? DR.sel[drVkey(iv)] : 'bsp', V = DR_VARS[sel], C = DR.cols;
+  const th = `<tr><th class="fix">TWS <span class="u">kn</span></th>${C.map((k,j)=>`<th class="mv${k===sel ? ' sel' : ''}" draggable="true" data-drcol="${k}" title="Click: compare with the history · drag or ‹ › to move">${DR_VARS[k].l} <span class="u">${DR_VARS[k].u}</span><span class="mvb"><button type="button" data-drmv="-1" data-drcol="${k}" ${j===0?'disabled':''} aria-label="Move left">‹</button><button type="button" data-drmv="1" data-drcol="${k}" ${j===C.length-1?'disabled':''} aria-label="Move right">›</button></span></th>`).join('')}</tr>`;
+  const line = (lbl, r, cls) => `<tr class="${cls||''}"><td class="fix"><b>${lbl}</b><span class="n">${r.n} s</span></td>${C.map(k=>`<td class="${k===sel ? 'sel' : ''}">${drCell(r, k)}</td>`).join('')}</tr>`;
+  let body = '';
+  for(const b of st.bins){ const lbl = `${b}–${b+2}`;
+    if(!DR.split) body += line(lbl, st.rows[b]);
+    else { const sp = st.split[b] || {}, ks = ['s','p'].filter(k=>sp[k]); ks.forEach((k,j)=>{ body += line(`${j===0 ? lbl : ''} <span class="tk">${k==='s' ? 'Stbd' : 'Port'}</span>`, sp[k], j<ks.length-1 ? 'sp' : ''); }); } }
+  const today = `<div class="dr-band dr-today" data-dranchor="today"><div class="dr-bandh"><span class="bt">Today</span><span class="bs">${esc(drDate(D0.date))} · ${esc(D0.event)}${D0.dayName ? ' · ' + esc(D0.dayName) : ''}</span></div>
+    <div class="dr-trk"><canvas></canvas></div>
+    <div class="dr-tctl"><button class="btn small dark" type="button" data-drplay>▶ Play</button><select data-drspeed aria-label="Speed"><option value="5">×5</option><option value="10" selected>×10</option><option value="30">×30</option></select><input type="range" min="0" value="0" aria-label="Time"><span class="tm"></span><button class="btn small" type="button" data-drrot aria-pressed="true">Wind up</button></div>
+    <div class="dr-ro"></div><div class="dr-photo" hidden></div>
+    <div class="dr-t1h"><h3>Data by wind range</h3><div class="dr-seg"><button class="btn small" type="button" data-drsplit="0" aria-pressed="${!DR.split}">Tacks together</button><button class="btn small" type="button" data-drsplit="1" aria-pressed="${DR.split}">Stbd / Port</button></div></div>
+    <div class="dr-hint">${DR.split ? 'Signed values.' : 'TTAB, rudder, heel, TWA, AWA in absolute value · COG and heading by tack.'} TWS = 5-second mean.</div>
+    <div class="dr-scroll"><table class="dr-t"><thead>${th}</thead><tbody>${body}</tbody></table></div>
+    ${drVoteHTML(iv, saved)}</div>`;
+  const M = drMatches(st, drTid(iv));
+  const cards = M.map(({T, common})=>{
+    const setCells = DR_SETS.map((k,j)=>`<td class="setc${j===0 ? ' first' : ''}${String(T.set[k]||'')!==String(iv.set[k]||'') ? ' diff' : ''}" rowspan="${common.length}">${esc(T.set[k]||'–')}</td>`).join('');
+    const rows = common.map((b,ri)=>{ const a = T.rows[b], c = st.rows[b], va = a[sel], vc = c[sel], sc = ri===0 ? setCells : '';
+      if(V.dir){ const f = v => v && typeof v==='object' ? `<span class="tk">S</span> ${drFx(v.s,0)} <span class="tk">P</span> ${drFx(v.p,0)}` : drFx(v,0); return `<tr><td class="fix"><b>${b}–${b+2}</b></td><td>${f(va)}</td><td>${f(vc)}</td><td></td>${sc}</tr>`; }
+      const dv = fin(va) && fin(vc) ? vc - va : null;
+      return `<tr><td class="fix"><b>${b}–${b+2}</b><span class="n">${a.n} s</span></td><td>${drFx(va, V.d)}</td><td>${drFx(vc, V.d)}</td><td class="${dv==null ? '' : dv>0 ? 'up' : 'dn'}">${dv==null ? '' : (dv>0?'+':'') + dv.toFixed(V.d)}</td>${sc}</tr>`; }).join('');
+    return `<article class="dr-tc"><div class="eyebrow">${esc(T.event)} · ${esc(T.day)} · ${esc(drDate(T.date))}</div><h4>${esc(T.title)}</h4><div class="dr-cond">${esc(drCond(T))}</div>
+      <div class="dr-scroll"><table class="dr-t"><thead><tr><th class="fix">TWS <span class="u">kn</span></th><th>Target <span class="u">${esc(V.u)}</span></th><th>Today <span class="u">${esc(V.u)}</span></th><th>Δ</th>${DR_SETS.map((k,j)=>`<th class="seth${j===0 ? ' first' : ''}">${k}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div></article>`; }).join('');
+  const hist = `<div class="dr-band dr-hist" data-dranchor="hist"><div class="dr-bandh"><span class="bt">History</span><span class="bs">Targets in the same conditions · ${esc(drCond(st))}</span></div>
+    ${M.length ? `<div class="dr-varl"><span class="vn">${esc(V.l)}</span><span class="vu">${esc(V.u)}</span><span class="dr-hint">click another column of the table to change it</span></div><div class="dr-tcs">${cards}</div>` : '<div class="dr-empty">No target saved in the same conditions yet.</div>'}</div>`;
+  $('drBody').innerHTML = head + today + hist;
+  drTracker($('drBody').querySelector('.dr-today'), iv, st);
+}
+
+// ---- tracker: flotta in grigio, Charisma in rosso, slider nel tempo
+function drStopTrk(){ if(DR.trk) DR.trk.playing = false; DR.trk = null; }
+function drAt(B, t){ const T = B.t; if(!T.length || t < T[0] || t > T[T.length-1]) return null; let lo = 0, hi = T.length-1;
+  while(hi-lo > 1){ const m = (lo+hi)>>1; if(T[m] <= t) lo = m; else hi = m; }
+  const f = T[hi]===T[lo] ? 0 : (t-T[lo])/(T[hi]-T[lo]); return [B.lat[lo] + (B.lat[hi]-B.lat[lo])*f, B.lon[lo] + (B.lon[hi]-B.lon[lo])*f]; }
+function drNearPhoto(t){ if(!S.phIdx || !S.phIdx.size) return null; for(const k of [0,1,-1,2,-2,3,-3]){ const p = S.phIdx.get(t+k); if(p) return p; } return null; }
+async function drTracker(el, iv, st){
+  const cv = el.querySelector('canvas'), sl = el.querySelector('input[type=range]'), tm = el.querySelector('.tm'), ro = el.querySelector('.dr-ro'), phEl = el.querySelector('.dr-photo');
+  const D0 = DR.day, t0 = st.t0, t1 = st.t1, N = t1 - t0 + 1, K = {playing:false, k:0, rot:true}; DR.trk = K; sl.max = N-1;
+  const iAt = new Map(); st.ii.forEach(i=>iAt.set(D0.t[i], i));
+  const twdAt = new Map(); st.ii.forEach(i=>{ if(D0.hdg && D0.hdg[i]!=null && D0.twa[i]!=null) twdAt.set(D0.t[i], nrm(D0.hdg[i] + D0.twa[i])); });
+  const twdMean = drCmean([...twdAt.values()]) ?? 0;
+  let boats = [], P = [], pts = [], lat0 = 0, lon0 = 0, mx = 1, my = 110540;
+  const proj = (p, th) => { const x = (p[1]-lon0)*mx, y = (p[0]-lat0)*my, c = Math.cos(th*D2Rg), s = Math.sin(th*D2Rg); return [x*c - y*s, x*s + y*c]; };
+  function draw(){
+    if(DR.trk!==K) return; const k = K.k, t = t0 + k; tm.textContent = drHms(t, D0.off);
+    const i = iAt.get(t), v = (c, dd) => drFx(D0[c] && D0[c][i], dd);
+    ro.innerHTML = i!=null ? `Charisma · TWS <b>${v('tws',1)}</b> kn · TWD <b>${drFx(twdAt.get(t),0)}°</b> · TWA <b>${v('twa',0)}°</b> · AWA <b>${v('awa',0)}°</b> · BSP <b>${v('bsp',2)}</b> · SOG <b>${v('sog',2)}</b> · Heel <b>${v('heel',1)}°</b> · TTAB <b>${v('tab',1)}°</b> · Rudder <b>${v('rud',1)}°</b>` : 'No log data at this second';
+    const ph = drNearPhoto(t); phEl.hidden = !ph; if(ph && phEl.dataset.name!==ph.name){ phEl.dataset.name = ph.name; phEl.innerHTML = `<img src="${phUrl(ph)}" alt="Onboard photo at ${drHms(ph.utc, D0.off)}" data-drphoto><span class="dr-hint">Photo ${drHms(ph.utc, D0.off)} · click to enlarge</span>`; }
+    if(!pts.length) return;
+    const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if(cv.width !== Math.round(W*dpr)){ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
+    const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+    const th = K.rot ? twdMean : 0, all = pts.map(p=>proj(p, th));
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for(const q of all){ if(q[0]<x0) x0 = q[0]; if(q[0]>x1) x1 = q[0]; if(q[1]<y0) y0 = q[1]; if(q[1]>y1) y1 = q[1]; }
+    const pad = 46, sc = Math.min((W-2*pad)/Math.max(50, x1-x0), (H-2*pad)/Math.max(50, y1-y0)), cx = (x0+x1)/2, cy = (y0+y1)/2;
+    const Sx = p => { const q = proj(p, th); return [W/2 + (q[0]-cx)*sc, H/2 - (q[1]-cy)*sc]; };
+    const order = boats.map((B,b)=>b).sort((a,b)=>(boats[a].me?1:0)-(boats[b].me?1:0));
+    for(const b of order){ const B = boats[b], a = P[b];
+      for(const [from, lw, col] of [[0, B.me ? 1.5 : 1, B.me ? 'rgba(218,59,37,.28)' : 'rgba(0,0,0,.10)'], [Math.max(0, k-60), B.me ? 2.6 : 1.6, B.me ? '#DA3B25' : '#9a9a9a']]){
+        g.lineWidth = lw; g.strokeStyle = col; g.beginPath(); let on = false; const to = from===0 ? N-1 : k;
+        for(let j=from;j<=to;j++){ const p = a[j]; if(!p){ on = false; continue; } const s = Sx(p); if(on) g.lineTo(s[0], s[1]); else { g.moveTo(s[0], s[1]); on = true; } } g.stroke(); }
+      const p = a[k]; if(!p) continue; const s = Sx(p); let pv = null; for(let j=k-1;j>=Math.max(0,k-5);j--) if(a[j]){ pv = Sx(a[j]); break; }
+      const ang = pv ? Math.atan2(s[1]-pv[1], s[0]-pv[0]) : 0, L = B.me ? 11 : 8;
+      g.save(); g.translate(s[0], s[1]); g.rotate(ang); g.beginPath(); g.moveTo(L, 0); g.lineTo(-L*.7, L*.45); g.lineTo(-L*.7, -L*.45); g.closePath(); g.fillStyle = B.me ? '#DA3B25' : '#8c8c8c'; g.fill(); g.restore();
+      g.font = B.me ? '600 12px Inter,system-ui,sans-serif' : '400 10px Inter,system-ui,sans-serif'; g.fillStyle = B.me ? '#DA3B25' : '#8c8c8c'; g.fillText(B.me ? 'CHARISMA' : B.name.replace(/\s*\(.*\)$/,'').slice(0,14), s[0]+10, s[1]-8); }
+    const wd = twdAt.get(t) ?? twdMean, wa = (wd - th)*D2Rg, dx = Math.sin(wa), dy = -Math.cos(wa);
+    g.save(); g.translate(W-48, 48); g.strokeStyle = '#111'; g.fillStyle = '#111'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(dx*22, dy*22); g.lineTo(-dx*18, -dy*18); g.stroke();
+    g.beginPath(); g.moveTo(-dx*22, -dy*22); g.lineTo(-dx*14 + dy*6, -dy*14 - dx*6); g.lineTo(-dx*14 - dy*6, -dy*14 + dx*6); g.closePath(); g.fill();
+    g.font = '500 10px Inter,system-ui,sans-serif'; g.textAlign = 'center'; g.fillText(`TWD ${drFx(wd,0)}°`, 0, 38); g.restore();
+    g.font = '400 10px Inter,system-ui,sans-serif'; g.fillStyle = '#595959'; g.fillText(K.rot ? 'Wind at the top' : 'North at the top', 12, H-12);
+    g.strokeStyle = '#595959'; g.lineWidth = 1; g.beginPath(); g.moveTo(12, H-28); g.lineTo(12+200*sc, H-28); g.stroke(); g.fillText('200 m', 12, H-32);
+  }
+  K.draw = draw; draw();
+  // posizioni: GPS di Charisma dall'archivio del log, flotta dalle regate pubblicate della stessa data
+  await drPositions(D0.d); D0.lat = D0.d.lat; D0.lon = D0.d.lon;
+  const fleet = await drFleet(D0.date); if(DR.trk!==K) return;
+  boats = fleet.filter(B=>!B.me);
+  if(D0.lat && D0.lat.some(v=>v!=null)){ const me = {name:'CHARISMA', me:true, t:[], lat:[], lon:[]}; D0.t.forEach((t,i)=>{ if(D0.lat[i]!=null && D0.lon[i]!=null){ me.t.push(t); me.lat.push(D0.lat[i]); me.lon.push(D0.lon[i]); } }); if(me.t.length > 2) boats.push(me); }
+  else boats = boats.concat(fleet.filter(B=>B.me));
+  P = boats.map(B=>{ const a = new Array(N); for(let k=0;k<N;k++) a[k] = drAt(B, t0+k); return a; });
+  pts = []; P.forEach(a=>a.forEach(p=>{ if(p) pts.push(p); }));
+  if(!pts.length){ cv.parentElement.innerHTML = '<div class="dr-empty" style="margin:0">No GPS track for this interval (no position in the archived log and no race published for this day).</div>'; }
+  else { lat0 = drMean(pts.map(p=>p[0])); lon0 = drMean(pts.map(p=>p[1])); mx = 111320*Math.cos(lat0*D2Rg); }
+  draw();
+  sl.addEventListener('input', ()=>{ K.k = +sl.value; draw(); });
+  const pb = el.querySelector('[data-drplay]'), spd = el.querySelector('[data-drspeed]');
+  pb.addEventListener('click', ()=>{ K.playing = !K.playing; pb.textContent = K.playing ? '❚❚ Pause' : '▶ Play'; if(K.playing){ if(K.k >= N-1) K.k = 0; let last = performance.now(), acc = 0;
+    const step = now => { if(!K.playing || DR.trk!==K) return; acc += (now-last)/1000*(+spd.value); last = now; if(acc >= 1){ K.k = Math.min(N-1, K.k + Math.floor(acc)); acc -= Math.floor(acc); sl.value = K.k; draw(); }
+      if(K.k >= N-1){ K.playing = false; pb.textContent = '▶ Play'; return; } requestAnimationFrame(step); }; requestAnimationFrame(step); } });
+  el.querySelector('[data-drrot]').addEventListener('click', e=>{ K.rot = !K.rot; e.target.setAttribute('aria-pressed', String(K.rot)); e.target.textContent = K.rot ? 'Wind up' : 'North up'; draw(); });
+}
+window.addEventListener('resize', ()=>{ if(DR.trk && DR.trk.draw && !$('daily').hidden) DR.trk.draw(); });
+
+// ---- interazioni
+function drKeep(el, fn){ const a = el.closest('[data-dranchor]'), k = a ? a.dataset.dranchor : null, top = a ? a.getBoundingClientRect().top : 0; fn();
+  const b = k ? document.querySelector(`[data-dranchor="${k}"]`) : null; if(b) window.scrollBy(0, b.getBoundingClientRect().top - top); }
+const drReAna = () => { const iv = drCur(DR.open[DR.day.date]); if(iv) drAna(iv); };
+function drVote(kind, el){
+  const iv = drCur(DR.open[DR.day.date]); if(!iv) return; const k = drVkey(iv), cancel = DR.mine[k]===kind;
+  if(cancel) delete DR.mine[k]; else DR.mine[k] = kind; drStore.set('phi-dr-votes', DR.mine);
+  if(DR.votes){ const v = DR.votes[k] = DR.votes[k] || {}; if(cancel) delete v[DR.me]; else v[DR.me] = kind; }
+  drPost(Object.assign(drInfo(iv), {type:'vote', vote: cancel ? '' : kind})).catch(()=>{ const m = $('drVoteMsg'); if(m) m.textContent = 'The vote could not be sent: check the connection and vote again.'; });
+  drKeep(el, drList);
+}
+// dati dell'intervallo inviati con voti e note (servono all'email serale)
+const drInfo = iv => ({key: drVkey(iv), date: DR.day.date, event: DR.day.event, day: DR.day.dayName, title: iv.title, from: iv.from, to: iv.to, name: DR.me});
+const drPost = o => fetch(VOTE_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(o)});
+function drNote(){
+  const iv = drCur(DR.open[DR.day.date]), ta = $('drNoteIn'), msg = $('drNoteMsg'); if(!iv || !ta) return;
+  const text = ta.value.trim(); if(!text){ msg.textContent = 'Write something first.'; return; }
+  const btn = document.querySelector('[data-drnote]'); btn.disabled = true; msg.textContent = 'Sending…';
+  drPost(Object.assign(drInfo(iv), {type:'note', text: text.slice(0, 2000)}))
+    .then(()=>{ ta.value = ''; msg.textContent = 'Sent ✓ · it arrives by email with tonight’s results.'; })
+    .catch(()=>{ msg.textContent = 'Not sent: check the connection and try again (your text is still here).'; })
+    .finally(()=>{ btn.disabled = false; });
+}
+function drOpenForm(iv){
+  const F = $('drForm'); F.reset(); $('drErr').textContent = ''; DR.edit = iv ? iv.id : null;
+  $('drFormT').textContent = iv ? 'Edit interval' : 'New interval'; $('drSubmit').textContent = iv ? 'Save changes' : 'Add interval';
+  const D0 = DR.day, n = D0.t.length; $('drFormHint').textContent = `${drDate(D0.date)} · ${D0.event} · log from ${drHms(D0.t[0], D0.off)} to ${drHms(D0.t[n-1], D0.off)} local (${offTxt(D0.off)})`;
+  if(iv){ F.title.value = iv.title; F.from.value = iv.from; F.to.value = iv.to; F.sea.value = iv.sea; DR_SETS.forEach(k=>F[k].value = iv.set[k]||''); }
+  $('drFormModal').hidden = false; setTimeout(()=>F.title.focus(), 30);
+}
+$('drAdmin').addEventListener('click', ()=>requireUnlock(async ()=>{ await drLoadVotes(); renderDaily(); }));
+$('drAdd').addEventListener('click', ()=>requireUnlock(()=>{ if(DR.day) drOpenForm(null); }));
+$('drCancel').addEventListener('click', ()=>{ $('drFormModal').hidden = true; });
+$('drForm').addEventListener('submit', e=>{
+  e.preventDefault(); if(!unlocked || !DR.day) return; const f = new FormData(e.target), tfix = v => v.length===5 ? v+':00' : v;
+  const iv = {id: DR.edit || Date.now().toString(36), title: String(f.get('title')).trim(), from: tfix(String(f.get('from'))), to: tfix(String(f.get('to'))), sea: String(f.get('sea')), set: {}};
+  DR_SETS.forEach(k=>iv.set[k] = String(f.get(k)||'').trim());
+  if(iv.from >= iv.to){ $('drErr').textContent = '“To” must be after “From”.'; return; }
+  if(!drSamples(iv).length){ $('drErr').textContent = `No log data between ${iv.from} and ${iv.to} (local time).`; return; }
+  const list = drIvs();
+  if(DR.edit){ list[list.findIndex(x=>x.id===DR.edit)] = iv; DR.stats.clear(); const T = DR.tgts.find(T=>T.id===drTid(iv)); if(T){ const st = drStats(iv); if(st) Object.assign(T, drTgtFrom(iv, st)); } }
+  else list.push(iv);
+  list.sort((a,b)=>a.from.localeCompare(b.from)); DR.open[DR.day.date] = iv.id; DR.edit = null; $('drFormModal').hidden = true; drDirty(); drList();
+});
+$('drNameForm').addEventListener('submit', e=>{ e.preventDefault(); const n = $('drNameIn').value.trim().slice(0, 30); if(!n) return;
+  DR.me = n; drStore.set('phi-dr-me', n); $('drNameModal').hidden = true;
+  if(DR.pending==='note'){ DR.pending = null; drNote(); }
+  else if(DR.pending){ const k = DR.pending; DR.pending = null; drVote(k, document.querySelector(`[data-drvote="${k}"]`) || $('drBody')); } else drList(); });
+$('drNameCancel').addEventListener('click', ()=>{ $('drNameModal').hidden = true; DR.pending = null; });
+document.addEventListener('click', e=>{
+  if($('daily').hidden || !DR.day) return;
+  const op = e.target.closest('[data-dropen]'); if(op){ const iv = drCur(op.dataset.dropen); if(iv){ document.querySelectorAll('.dr-ivc').forEach(c=>c.setAttribute('aria-current', String(c===op))); drAna(iv); } return; }
+  if(e.target.closest('[data-drnote]')){ if(!DR.me){ DR.pending = 'note'; $('drNameIn').value = ''; $('drNameModal').hidden = false; setTimeout(()=>$('drNameIn').focus(), 30); return; } drNote(); return; }
+  const vb = e.target.closest('[data-drvote]'); if(vb){ if(!DR.me){ DR.pending = vb.dataset.drvote; $('drNameIn').value = ''; $('drNameModal').hidden = false; setTimeout(()=>$('drNameIn').focus(), 30); return; } drVote(vb.dataset.drvote, vb); return; }
+  if(e.target.closest('[data-drrename]')){ DR.pending = null; $('drNameIn').value = DR.me; $('drNameModal').hidden = false; return; }
+  const a = e.target.closest('[data-dract]');
+  if(a){ if(!unlocked) return; const iv = drCur(a.dataset.id); if(!iv) return;
+    if(a.dataset.dract==='del'){ if(!a.dataset.sure){ a.dataset.sure = '1'; a.textContent = 'Sure? Delete'; a.classList.add('dark'); setTimeout(()=>{ if(a.isConnected){ delete a.dataset.sure; a.textContent = 'Delete'; a.classList.remove('dark'); } }, 4000); return; }
+      DR.ivals[DR.day.date] = drIvs().filter(x=>x!==iv); drDirty(); drList(); }
+    else if(a.dataset.dract==='edit') drOpenForm(iv);
+    else if(a.dataset.dract==='save'){ const j = DR.tgts.findIndex(T=>T.id===drTid(iv));
+      if(j>=0) DR.tgts.splice(j, 1); else { const st = drStats(iv); if(!st || !st.sea){ const m = $('drSaveMsg'); if(m){ m.textContent = 'Sea state unknown: set it with Edit first.'; m.style.color = 'var(--accent)'; } return; } DR.tgts.push(drTgtFrom(iv, st)); }
+      drDirty(); drKeep(a, drList); }
+    return; }
+  const sp = e.target.closest('[data-drsplit]'); if(sp){ DR.split = sp.dataset.drsplit==='1'; drStore.set('phi-dr-split', DR.split); drKeep(sp, drReAna); return; }
+  const mv = e.target.closest('[data-drmv]'); if(mv){ const k = mv.dataset.drcol, j = DR.cols.indexOf(k), n = j + (+mv.dataset.drmv); if(n<0 || n>=DR.cols.length) return; DR.cols.splice(j,1); DR.cols.splice(n,0,k); drStore.set('phi-dr-cols', DR.cols); drKeep(mv, drReAna); return; }
+  const th = e.target.closest('th[data-drcol]'); if(th){ const iv = drCur(DR.open[DR.day.date]); if(!iv) return; DR.sel[drVkey(iv)] = th.dataset.drcol; drStore.set('phi-dr-sel', DR.sel); drKeep(th, drReAna); return; }
+  const im = e.target.closest('[data-drphoto]'); if(im){ $('phTitle').textContent = 'Onboard photo'; $('phSub').textContent = im.alt; $('phBody').innerHTML = `<div class="phview"><img src="${im.src}" alt=""></div>`; $('phModal').hidden = false; return; }
+});
+let drDrag = null;
+document.addEventListener('dragstart', e=>{ const th = e.target.closest && e.target.closest('th[data-drcol]'); if(th){ drDrag = th.dataset.drcol; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', drDrag); } });
+document.addEventListener('dragover', e=>{ const th = e.target.closest && e.target.closest('th[data-drcol]'); if(th && drDrag){ e.preventDefault(); document.querySelectorAll('th.dragover').forEach(x=>x.classList.remove('dragover')); th.classList.add('dragover'); } });
+document.addEventListener('drop', e=>{ const th = e.target.closest && e.target.closest('th[data-drcol]'); document.querySelectorAll('th.dragover').forEach(x=>x.classList.remove('dragover'));
+  if(th && drDrag && th.dataset.drcol!==drDrag){ e.preventDefault(); const to = DR.cols.indexOf(th.dataset.drcol); DR.cols.splice(DR.cols.indexOf(drDrag), 1); DR.cols.splice(to, 0, drDrag); drStore.set('phi-dr-cols', DR.cols); drKeep(th, drReAna); } drDrag = null; });
+document.addEventListener('dragend', ()=>{ drDrag = null; document.querySelectorAll('th.dragover').forEach(x=>x.classList.remove('dragover')); });
 
 /* ===================== Foto di bordo: collegate ai dati per ora ===================== */
 // l'ora della foto viene dal nome del file (…_2026-11-14_13-20-57.jpg, ora locale) o dall'EXIF; il log è in UTC.
@@ -2223,11 +2394,6 @@ function phIndex(){
   S.phIdx = new Map();
   for(const p of S.phList){ const h = p.off!=null ? p.off : S.phOff==='auto' ? autoOffH(p.date).h : +S.phOff; p.utc = p.loc - Math.round(h*3600); if(!S.phIdx.has(p.utc)) S.phIdx.set(p.utc, p); }
 }
-// foto nei secondi di una cella (foto ogni 5 s, dati a 1 Hz: tolleranza ±2 s)
-function cellPhotos(X, ii){ const used = new Map();
-  for(const i of ii){ const t = X.t[i]; for(const dt of [0,1,-1,2,-2]){ const p = S.phIdx.get(t+dt); if(p){ const o = used.get(p); if(!o || Math.abs(dt) < o.dt) used.set(p, {p, i, dt: Math.abs(dt)}); break; } } }
-  return [...used.values()]; }
-function phCount(X, ii){ return S.phIdx.size && X && X.t ? cellPhotos(X, ii).length : 0; }
 function paintPhStat(){
   const el = $('phStat'); if(!el) return;
   if(!S.phList.length){ el.innerHTML = 'not loaded (they stay on this computer, nothing is published)'; return; }
@@ -2246,39 +2412,11 @@ $('phFolder').addEventListener('change', async e=>{
   for(const f of fs){ if(++k % 200 === 0) $('phStat').textContent = `reading ${k} of ${fs.length}…`;
     const t = phTime(f.name) || await exifTime(f); if(!t){ bad++; continue; } list.push(Object.assign({file: f, name: f.name, url: null}, t)); }
   list.sort((a,b)=>a.loc-b.loc); S.phList = list; phIndex(); renderDaily();
-  setStatus(`${list.length} photo${list.length===1?'':'s'} loaded${bad ? `, ${bad} without a readable time (name like …_2026-11-14_13-20-57.jpg, or EXIF date)` : ''}. Click a cell of table 1 to open the photos of those seconds.`, !list.length);
+  setStatus(`${list.length} photo${list.length===1?'':'s'} loaded${bad ? `, ${bad} without a readable time (name like …_2026-11-14_13-20-57.jpg, or EXIF date)` : ''}. Move the slider of an interval: the photo of that second appears under the replay.`, !list.length);
 });
-// galleria di una cella
-let PH = null;
 const phUrl = p => p.url || (p.url = URL.createObjectURL(p.file));
-const hhmmss = (sec, h) => new Date((sec + h*3600)*1000).toISOString().slice(11,19);
-function phCap(it){ const X = PH.X, i = it.i, h = (it.p.loc - it.p.utc)/3600, v = k => X[k] ? X[k][i] : null;
-  return `<b>${hhmmss(it.p.utc, h)}</b> ${offTxt(h)} · TWS <b>${fd1(v('tws'),1)}</b> · BSP <b>${fd1(v('bsp'),1)}</b> · TWA <b>${fd1(v('twa'),0)}°</b>${v('awa')!=null ? ` · AWA <b>${fd1(v('awa'),0)}°</b>` : ''} · VMG <b>${fd1(v('vmg'),2)}</b>${v('gv')!=null ? ` · VMG_geo <b>${fd1(v('gv'),2)}</b>` : ''} · ${esc(KCOL[PH.col].l)} <b>${fd1(v(PH.col),1)}°</b>`; }
-function phGrid(){
-  const L = PH.list.slice().sort(PH.byTime ? (a,b)=>a.p.utc-b.p.utc : (a,b)=>(PH.rv[b.i]??-1e9)-(PH.rv[a.i]??-1e9));
-  PH.sorted = L; $('phSort').textContent = PH.byTime ? 'Sort by VMG' : 'Sort by time';
-  $('phBody').innerHTML = L.length ? `<div class="phgrid">${L.map((it,j)=>`<figure data-ph="${j}"><img loading="lazy" decoding="async" src="${phUrl(it.p)}" alt=""><figcaption>${phCap(it)}<br>${esc(it.p.name)}</figcaption></figure>`).join('')}</div>`
-    : `<div class="note">${S.phList.length ? 'No photo was taken in these seconds (photos every few seconds: cells with few seconds of data may have none). Check the photo clock next to “Load photos” if no cell has photos.' : 'No photos loaded yet: press “Load photos” and choose the folder of the day.'}</div>`;
-}
-function phView(j){ PH.cur = j; const it = PH.sorted[j];
-  $('phBody').innerHTML = `<div class="phview"><div class="nav"><button class="btn small" id="phPrev" ${j? '' : 'disabled'}>‹ Previous</button><span class="phstat">${j+1} of ${PH.sorted.length}</span><button class="btn small" id="phNext" ${j<PH.sorted.length-1 ? '' : 'disabled'}>Next ›</button><button class="btn small" id="phAll">All photos</button></div><img src="${phUrl(it.p)}" alt=""><div class="cap">${phCap(it)} · ${esc(it.p.name)}</div></div>`;
-  $('phPrev').onclick = ()=>phView(j-1); $('phNext').onclick = ()=>phView(j+1); $('phAll').onclick = ()=>{ PH.cur = null; phGrid(); };
-}
-function openCell(C){
-  const list = cellPhotos(C.X, C.ii);
-  PH = {X: C.X, col: C.col, list, byTime: false, cur: null, rv: C.vk==='g' ? C.X.rvg : C.X.rvi};
-  $('phTitle').textContent = `TWS ${twsLab(C.w)} kn · ${KCOL[C.col].l} ${fd1(C.k, C.dd)} to ${fd1(C.k+C.bin, C.dd)}°`;
-  $('phSub').textContent = `${C.mode==='up' ? 'Upwind' : 'Downwind'} · table coloured by ${C.vk==='g' ? 'VMG_geo' : 'VMG instruments'} · ${C.ii.length} s of data · ${list.length} photo${list.length===1?'':'s'} · first = highest 10-second VMG`;
-  phGrid(); $('phModal').hidden = false; $('phModal').scrollTop = 0;
-}
-document.addEventListener('click', e=>{ const td = e.target.closest('td[data-cell]'); if(td && !$('daily').hidden){ const C = S.cells[+td.dataset.cell]; if(C) openCell(C); } });
-$('phBody').addEventListener('click', e=>{ const f = e.target.closest('figure[data-ph]'); if(f){ phView(+f.dataset.ph); $('phModal').scrollTop = 0; } });
-$('phSort').addEventListener('click', ()=>{ PH.byTime = !PH.byTime; phGrid(); });
 $('phClose').addEventListener('click', ()=>{ $('phModal').hidden = true; });
-document.addEventListener('keydown', e=>{ if($('phModal').hidden) return;
-  if(e.key==='Escape'){ if(PH && PH.cur!=null){ PH.cur = null; phGrid(); } else $('phModal').hidden = true; }
-  else if(PH && PH.cur!=null && e.key==='ArrowRight' && PH.cur < PH.sorted.length-1) phView(PH.cur+1);
-  else if(PH && PH.cur!=null && e.key==='ArrowLeft' && PH.cur > 0) phView(PH.cur-1); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('phModal').hidden) $('phModal').hidden = true; });
 // colonne aggiunte dopo che un giorno era già nel database (es. AWA): si prendono dall'archivio del log pulito
 // (logs/clean-DATA.json.gz contiene tutte le colonne). Al prossimo "Publish" finiscono anche nel database.
 async function fillFromArchive(){
@@ -2296,11 +2434,12 @@ async function fillFromArchive(){
 }
 async function openDaily(date){
   setPlaying(false); $('report').hidden = true; $('empty').hidden = true; $('setup').hidden = true; $('daily').hidden = false; $('resetBtn').hidden = true;
-  $('subtitle').textContent = 'Daily report · onboard data'; $('drBody').innerHTML = '<div class="note">Loading the onboard database…</div>';
+  $('subtitle').textContent = 'Daily report · onboard data'; $('drBody').innerHTML = '<div class="note">Loading the onboard data…</div>';
   S.curId = 'daily-'+date; goTo('#daily-'+date);
   { const l = (S.hist ? histIndexFromMap() : S.histIdx).find(x=>x.date===date), p = l ? logPlace(l) : dateToPlace(date); paintPageCrumbs('daily', 'Daily report · ' + date, p); setPath(p ? ['races', String(evById(p.e).y), p.e, p.d, 'daily-'+date] : ['races', 'none', 'none', 'daily-'+date]); }
-  await loadHistory(); S.dr.date = date; renderDaily(); window.scrollTo({top:0});
-  if(await fillFromArchive()) renderDaily();
+  $('drList').innerHTML = ''; await loadHistory(); await drLoadIvals(); if(unlocked && !DR.votes) await drLoadVotes();
+  S.dr.date = date; renderDaily(); window.scrollTo({top:0});
+  if(await fillFromArchive()){ DR.day = null; renderDaily(); }
 }
 // --- caricamento storico (cartella) e log del giorno
 async function addDays(list){ await loadHistory(); list.forEach(d=>{ if(d.n > 0) S.hist.set(d.date, d); }); S.histIdx = histIndexFromMap(); S.histDirty = true; paintExport(); }
@@ -2405,7 +2544,7 @@ function navTo(view, path){
   if(S.nav.path.length >= 3 && evById(S.nav.path[1]) && dayById(S.nav.path[2])) setDest({e:S.nav.path[1], d:S.nav.path[2]});
   setPlaying(false);
   $('report').hidden = true; $('daily').hidden = true; $('setup').hidden = true; $('empty').hidden = false; $('clearBtn').hidden = true;
-  $('subtitle').textContent = view==='data' ? 'All data loaded on this site' : 'Race analysis by Phi!Number · pick a race';
+  $('subtitle').innerHTML = view==='data' ? 'All data loaded on this site' : 'Race analysis by Phi<span class="acc">!</span>Number<span class="reg">®</span> · pick a race';
   S.curId = null; goTo('#' + [view, ...S.nav.path].join('/')); paintPageCrumbs(null); setPath([view, ...S.nav.path]);
   renderHome(); window.scrollTo({top:0});
 }
@@ -2434,7 +2573,7 @@ function renderHome(){
     const btn = `<button class="racecard" data-id="${esc(local ? 'local' : e.id)}"><span class="rd">${dl}</span><span class="rt">${ICO_REPORT}${esc(e.title)}</span><span class="rm">${meta}</span>${dayHasLog(e.date) ? '<span class="tago">Onboard log</span>' : ''}${local ? '<span class="tagl">Not published yet</span>' : ''}${!local && isMissing(e.file) ? '<span class="miss">File missing on the site</span>' : ''}</button>`;
     return `<div class="racewrap">${btn}${unlocked && !local ? `<span class="ownact"><button class="rmrace" type="button" data-move="${esc(e.id)}">Move to…</button><button class="rmrace" type="button" data-rm="${esc(e.id)}">Delete</button></span>` : ''}</div>`;
   };
-  const dailyCard = l => `<div class="racewrap"><button class="racecard dailycard" data-daily="${esc(l.date)}"><span class="rd">Onboard data · ${esc(l.date)} · ${Math.round(l.n/60)} min${l.sea ? ' · ' + SEA[l.sea] : ''}</span><span class="rt">${ICO_REPORT}Daily report</span><span class="rm">Best settings of the day vs the history</span>${S.histDirty ? '<span class="tagl">Not published yet</span>' : ''}</button></div>`;
+  const dailyCard = l => `<div class="racewrap"><button class="racecard dailycard" data-daily="${esc(l.date)}"><span class="rd">Onboard data · ${esc(l.date)} · ${Math.round(l.n/60)} min${l.sea ? ' · ' + SEA[l.sea] : ''}</span><span class="rt">${ICO_REPORT}Daily report</span><span class="rm">Intervals, replay and targets</span>${S.histDirty ? '<span class="tagl">Not published yet</span>' : ''}</button></div>`;
   const root = isData ? 'All data' : 'All races';
   const crumbs = [[root, '']]; if(y && y!=='none') crumbs.push([y, y]); if(ev) crumbs.push([ev==='none' ? 'Not assigned' : evById(ev).name, [y,ev].join('/')]); if(dy) crumbs.push([dayById(dy).name, [y,ev,dy].join('/')]); if(sub) crumbs.push([sub.startsWith('race:') ? raceShort(sub.slice(5), M) : sub, [y,ev,dy,sub].join('/')]);
   $('crumbs').innerHTML = crumbs.map(([t,p],i)=> i < crumbs.length-1 ? `<button class="crumb" data-nav="${esc(p)}">${esc(String(t))}</button><span class="csep">›</span>` : `<span class="crumb cur">${esc(String(t))}</span>`).join('');
@@ -2663,7 +2802,7 @@ $('plCancel').addEventListener('click', ()=>{ $('plModal').hidden = true; if(plR
 $('plOk').addEventListener('click', ()=>{ $('plModal').hidden = true; const p = {e:$('plEvent').value, d:$('plDay').value}; setDest(p); if(plResolve) plResolve({p, publish: !$('plPubRow').hidden && $('plPub').checked}); plResolve = null; });
 function afterPublished(list){
   list.forEach(f=>{ if(f.arch) S.arch.delete(f.arch); });
-  list.forEach(f=>{ if(f.name==='onboard.json') S.onbDirty = false; if(f.hist) S.histDirty = false; if(f.reg) S.filesDirty = false; if(f.name==='races.json') S.indexDirty = false; });
+  list.forEach(f=>{ if(f.name==='onboard.json') S.onbDirty = false; if(f.hist) S.histDirty = false; if(f.reg) S.filesDirty = false; if(f.name==='races.json') S.indexDirty = false; if(f.iv) S.ivDirty = false; });
   S.delPaths.clear(); S.chk = null; paintExport();
 }
 async function autoPublish(){
@@ -2699,7 +2838,7 @@ $('rsForm').addEventListener('submit', async e=>{
   // stato locale: tutto vuoto, restano solo le cartelle
   setPlaying(false); S.raw = []; S.an = null; S.source = null; S.local = null; S.localPlace = null; S.curId = null;
   S.index = []; S.onbRows = []; S.hist = new Map(); S.histIdx = []; S.files = []; S.delPaths.clear(); S.chk = null; S.arch = new Map(); S.archIdx = [];
-  S.onbDirty = S.histDirty = S.filesDirty = S.indexDirty = false;
+  S.onbDirty = S.histDirty = S.filesDirty = S.indexDirty = S.ivDirty = false; DR.ivals = {}; DR.tgts = []; DR.day = null;
   $('rsModal').hidden = true; navTo('races', []); paintExport(); $('setup').hidden = false; setStatus('Reset done: all data removed, only the empty folders are left.' + remote);
 });
 
