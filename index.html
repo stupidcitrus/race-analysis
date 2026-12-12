@@ -259,10 +259,10 @@ table.files .muted{color:var(--muted)}
 .racecard.dailycard:hover .rt{color:var(--ink)}
 .phstat{font-size:12px;color:var(--muted)} .phstat b{color:var(--ink);font-weight:500}
 .phstat select{font:400 12px Inter,sans-serif;border:0;border-bottom:1px solid var(--line);background:transparent;padding:2px 0;margin-left:4px}
-#phModal{place-items:stretch;overflow:auto;background:#fff}
-#phModal .phbox{max-width:1280px;margin:0 auto;padding:28px 28px 40px;width:100%}
+#phModal{place-items:center;overflow:auto;background:rgba(17,17,17,.72);padding:3vh 2vw}
+#phModal .phbox{max-width:1180px;width:100%;margin:0 auto;padding:20px 22px 22px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 #phModal .phhead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:16px}
-#phModal h3{font-size:26px;margin:6px 0 4px} #phModal .phsub{font-size:13px;color:var(--muted)}
+#phModal h3{font-size:22px;margin:4px 0 2px} #phModal .phsub{font-size:13px;color:var(--muted)}
 .phview{display:flex;flex-direction:column;align-items:center;gap:10px} .phview img{max-width:100%;max-height:78vh;display:block}
 
 
@@ -300,7 +300,21 @@ table.files .muted{color:var(--muted)}
 .dr-tctl select{font:400 14px Inter,sans-serif;border:0;border-bottom:1px solid var(--line);background:transparent;padding:4px 0}
 .dr-tctl .tm{font-size:20px;font-weight:500;min-width:92px;font-variant-numeric:tabular-nums}
 .dr-ro{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.7;font-variant-numeric:tabular-nums} .dr-ro b{color:var(--ink);font-weight:600;font-size:16px;margin-right:2px}
-.dr-photo{margin-top:10px;display:flex;gap:12px;align-items:flex-end} .dr-photo img{width:min(320px,60%);cursor:zoom-in;display:block}
+.dr-phopts{display:grid;gap:10px;margin:14px 0 4px}
+.dr-phopt{text-align:left;background:#fff;border:1px solid var(--ink);padding:14px 16px;cursor:pointer;font:inherit;color:var(--ink)} .dr-phopt:hover{background:var(--ink);color:#fff}
+.dr-phopt b{display:block;font-size:16px;font-weight:500} .dr-phopt span{font-size:13px;opacity:.8}
+.dr-phrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.btn.dr-show{border-color:var(--accent);color:var(--accent)} .btn.dr-show:hover{background:var(--accent);color:#fff} .btn.dr-show:disabled{opacity:.35;cursor:default;background:#fff;color:var(--accent)}
+.dr-picbox{position:relative;display:inline-block;max-width:100%;vertical-align:top} .dr-picbox img{display:block;max-width:min(980px,100%);height:auto;cursor:zoom-in}
+#phBody{text-align:center} #drNameModal{z-index:120}
+.btn.dr-fav{border-color:#b8860b;color:#8a6500} .btn.dr-fav[aria-pressed="true"],.btn.dr-fav:not(:disabled):hover{background:#f2c230;border-color:#f2c230;color:#111} 
+.dr-arr{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font:300 34px/1 Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 4px;z-index:2}
+.dr-arr:hover{background:var(--accent)} .dr-arr:disabled{opacity:.2;cursor:default;background:rgba(0,0,0,.45)} .dr-arr.l{left:12px} .dr-arr.r{right:12px} .dr-picbox.big{text-align:left} .dr-picbox.big img{max-height:74vh;max-width:100%;cursor:default}
+.dr-ov{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78));color:#fff;font-variant-numeric:tabular-nums}
+.dr-ov .ot{font-size:13px;opacity:.9;margin-bottom:6px} .dr-ov .ot b{font-size:16px;font-weight:600}
+.dr-ov .ov{display:flex;flex-wrap:wrap;gap:6px 22px} .dr-ov .ov span{font-size:22px;font-weight:500;line-height:1.1}
+.dr-ov .ov i{display:block;font-style:normal;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;opacity:.75} .dr-ov .ov small{font-size:12px;opacity:.75;margin-left:2px}
+@media (max-width:640px){.dr-ov .ov span{font-size:16px}.dr-ov{padding:24px 10px 8px}}
 .dr-t1h{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-top:28px} .dr-t1h h3{font-size:22px;font-weight:500;margin:0}
 .dr-seg{display:flex} .dr-seg .btn+.btn{border-left:0}
 .dr-scroll{overflow-x:auto;margin-top:10px}
@@ -402,7 +416,7 @@ table.dr-t th.seth.first,table.dr-t td.setc.first{border-left:2px solid var(--in
   </form>
 </div>
 <div class="modal" id="phModal" hidden><div class="phbox">
-  <div class="phhead"><div><div class="eyebrow">Onboard photos</div><h3 id="phTitle">Photos</h3><div class="phsub" id="phSub"></div></div><div class="arow"><button class="btn small" type="button" id="phClose">Close</button></div></div>
+  <div class="phhead"><div><div class="eyebrow">Onboard photos</div><h3 id="phTitle">Photos</h3><div class="phsub" id="phSub"></div></div><div class="arow"><button class="btn small dr-fav" type="button" id="phFav" hidden aria-pressed="false">☆ Favourite</button><button class="btn small dark" type="button" id="phDl" hidden>Download</button><button class="btn small" type="button" id="phClose">Close</button></div></div>
   <div id="phBody"></div>
 </div></div>
 <div class="modal" id="drFormModal" hidden>
@@ -424,6 +438,18 @@ table.dr-t th.seth.first,table.dr-t td.setc.first{border-left:2px solid var(--in
       <div class="dr-err" id="drErr"></div>
       <div class="arow"><button class="btn" type="button" id="drCancel">Cancel</button><button class="btn dark" type="submit" id="drSubmit">Add interval</button></div>
     </form>
+  </div>
+</div>
+<div class="modal" id="drPhModal" hidden>
+  <div class="modalbox" style="width:min(560px,94vw)">
+    <div class="eyebrow">Load photos</div>
+    <h3 id="drPhT">Photos</h3>
+    <p id="drPhP"></p>
+    <div class="dr-phopts">
+      <button class="dr-phopt" type="button" data-phc="half"><b>Keep half the photos</b><span id="drPhHalf"></span></button>
+      <button class="dr-phopt" type="button" data-phc="all"><b>Keep all, lower quality</b><span id="drPhAll"></span></button>
+    </div>
+    <div class="arow"><button class="btn" type="button" data-phc="">Cancel</button></div>
   </div>
 </div>
 <div class="modal" id="drNameModal" hidden>
@@ -519,13 +545,11 @@ table.dr-t th.seth.first,table.dr-t td.setc.first{border-left:2px solid var(--in
     <div class="dr-top">
       <div><h2 class="dr-h" id="drTitle">Daily report</h2><div class="dr-meta" id="drSub"></div></div>
       <div class="dr-row">
-        <button class="btn small" id="phBtn" type="button" title="Onboard photos: they stay on this computer">Load photos</button>
         <button class="btn small" id="drAdmin" type="button">Admin</button>
         <button class="btn small dark" id="drAdd" type="button" hidden>+ Add interval</button>
       </div>
     </div>
-    <div class="dr-phst"><span class="phstat" id="phStat"></span></div>
-    <input type="file" id="phFolder" webkitdirectory directory multiple hidden>
+    <input type="file" id="drPhIn" webkitdirectory directory multiple hidden>
     <div class="dr-list" id="drList"></div>
     <div id="drBody"></div>
   </section>
@@ -1901,6 +1925,7 @@ async function buildExport(){
     EXP.push({name:'intervals.json', desc:`Daily report intervals with their settings (${nI} interval${nI===1?'':'s'})`, obj:{v:1, days:DR.ivals}, iv:true});
     EXP.push({name:'targets.json', desc:`Target database (${DR.tgts.length} interval${DR.tgts.length===1?'':'s'} saved for target)`, obj:{v:1, targets:DR.tgts}, iv:true});
   }
+  for(const [k, b] of DR.newPh) EXP.push({name:k, desc:'Onboard photo of an interval', bin: new Uint8Array(await b.arrayBuffer()), ph:k});
   return EXP;
 }
 $('exportBtn').addEventListener('click', ()=>requireUnlock(async ()=>{
@@ -1927,6 +1952,7 @@ $('exFolder').addEventListener('click', async ()=>{
       if(f.reg) S.filesDirty = false;
       if(f.name==='races.json') S.indexDirty = false;
       if(f.iv) S.ivDirty = false;
+      if(f.ph) DR.newPh.delete(f.ph);
     }
     $('exFolderMsg').textContent = `Saved ${EXP.length} file${EXP.length>1?'s':''} in the folder “${dir.name}”. Now upload them to the data folder on GitHub.`;
   }catch(err){
@@ -1941,6 +1967,7 @@ $('exList').addEventListener('click', e=>{
   if(f.name==='onboard.json') S.onbDirty = false;
   if(f.reg) S.filesDirty = false;
   if(f.name==='races.json') S.indexDirty = false;
+  if(f.ph) DR.newPh.delete(f.ph);
   if(f.iv && EXP.filter(x=>x.iv).every(x=>!$('exok'+EXP.indexOf(x)).hidden)) S.ivDirty = false;
   if(f.hist && EXP.filter(x=>x.hist).every((x,j)=>!$('exok'+EXP.indexOf(x)).hidden)) S.histDirty = false;
 });
@@ -1963,7 +1990,6 @@ const SEA = {1:'Flat water', 2:'Chop', 3:'Wavy'};
 const seaCode = t => { const a = String(t||'').trim().toLowerCase(); if(!a) return null; if(/flat|piatt|calm/.test(a)) return 1; if(/chop|chopp|corto/.test(a)) return 2; if(/wav|onda|swell|mosso/.test(a)) return 3; return null; };
 // stato del mare prevalente in un giorno
 function daySea(d){ const c = {}; (d.sea||[]).forEach(v=>{ if(v!=null) c[v] = (c[v]||0)+1; }); const k = Object.keys(c).sort((a,b)=>c[b]-c[a])[0]; return k ? +k : null; }
-S.phList = []; S.phIdx = new Map(); S.phOff = 'auto';
 S.hist = null; S.histIdx = []; S.histDirty = false; S.dr = {date:null};
 function findCols(head){
   const idx = {}, ms = {}, H = head.map(h=>h.trim()), L = H.map(h=>h.toLowerCase());
@@ -2055,7 +2081,7 @@ const DR_VARS = {
 const DR_DEFCOLS = ['tab','rud','heel','sog','cog','hdg','bsp','twa','awa','fst'];
 const drStore = { get(k, d){ try{ const v = localStorage.getItem(k); return v==null ? d : JSON.parse(v); }catch(e){ return d; } }, set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 const DR = { day:null, ivals:null, tgts:null, open: drStore.get('phi-dr-open', {}), sel: drStore.get('phi-dr-sel', {}), split: drStore.get('phi-dr-split', false),
-  cols: drStore.get('phi-dr-cols', DR_DEFCOLS), mine: drStore.get('phi-dr-votes', {}), me: drStore.get('phi-dr-me', ''), votes: null, votesErr: '', edit: null, pending: null, trk: null, stats: new Map(), fleet: new Map() };
+  cols: drStore.get('phi-dr-cols', DR_DEFCOLS), mine: drStore.get('phi-dr-votes', {}), me: drStore.get('phi-dr-me', ''), votes: null, votesErr: '', edit: null, favs: {}, myFavs: drStore.get('phi-dr-myfavs', {}), newPh: new Map(), phFor: null, phBusy: false, pending: null, trk: null, stats: new Map(), fleet: new Map() };
 if(!Array.isArray(DR.cols) || DR.cols.length!==DR_DEFCOLS.length || !DR_DEFCOLS.every(k=>DR.cols.includes(k))) DR.cols = DR_DEFCOLS.slice();
 S.ivDirty = false;
 const drMean = arr => { let s=0, n=0; for(const v of arr){ if(v==null || !fin(v)) continue; s += v; n++; } return n ? s/n : null; };
@@ -2149,7 +2175,7 @@ function drTgtFrom(iv, st){ return {id: drTid(iv), event: DR.day.event, day: DR.
 function renderDaily(){
   const date = S.dr.date, d = S.hist && S.hist.get(date);
   const dl = new Date(date+'T12:00:00Z').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
-  $('drAdd').hidden = !unlocked; $('drAdmin').hidden = unlocked; paintPhStat();
+  $('drAdd').hidden = !unlocked; $('drAdmin').hidden = unlocked;
   if(!d){ DR.day = null; $('drTitle').textContent = 'Daily report · ' + dl; $('drSub').textContent = ''; $('drList').innerHTML = ''; $('drBody').innerHTML = '<div class="note">No onboard log for this day yet. The owner adds it with “Load log clean”.</div>'; drStopTrk(); return; }
   if(!DR.day || DR.day.date!==date || DR.day.d!==d){ const l = (S.hist ? histIndexFromMap() : S.histIdx).find(x=>x.date===date), p = l ? logPlace(l) : dateToPlace(date), E = p && evById(p.e);
     DR.day = {d, date, t: d.t, tws: d.tws, twa: d.twa, awa: d.awa, bsp: d.bsp, sog: d.sog, cog: d.cog, hdg: d.hdg, tab: d.tab, rud: d.rud, heel: d.heel, fst: d.fst, sea: d.sea, lat: d.lat, lon: d.lon,
@@ -2206,7 +2232,8 @@ function drAna(iv){
   const today = `<div class="dr-band dr-today" data-dranchor="today"><div class="dr-bandh"><span class="bt">Today</span><span class="bs">${esc(drDate(D0.date))} · ${esc(D0.event)}${D0.dayName ? ' · ' + esc(D0.dayName) : ''}</span></div>
     <div class="dr-trk"><canvas></canvas></div>
     <div class="dr-tctl"><button class="btn small dark" type="button" data-drplay>▶ Play</button><select data-drspeed aria-label="Speed"><option value="5">×5</option><option value="10" selected>×10</option><option value="30">×30</option></select><input type="range" min="0" value="0" aria-label="Time"><span class="tm"></span><button class="btn small" type="button" data-drrot aria-pressed="true">Wind up</button></div>
-    <div class="dr-ro"></div><div class="dr-photo" hidden></div>
+    <div class="dr-phrow">${drRowHTML(iv)}</div>
+    <div class="dr-ro"></div>
     <div class="dr-t1h"><h3>Data by wind range</h3><div class="dr-seg"><button class="btn small" type="button" data-drsplit="0" aria-pressed="${!DR.split}">Tacks together</button><button class="btn small" type="button" data-drsplit="1" aria-pressed="${DR.split}">Stbd / Port</button></div></div>
     <div class="dr-hint">${DR.split ? 'Signed values.' : 'TTAB, rudder, heel, TWA, AWA in absolute value · COG and heading by tack.'} TWS = 5-second mean.</div>
     <div class="dr-scroll"><table class="dr-t"><thead>${th}</thead><tbody>${body}</tbody></table></div>
@@ -2231,9 +2258,109 @@ function drStopTrk(){ if(DR.trk) DR.trk.playing = false; DR.trk = null; }
 function drAt(B, t){ const T = B.t; if(!T.length || t < T[0] || t > T[T.length-1]) return null; let lo = 0, hi = T.length-1;
   while(hi-lo > 1){ const m = (lo+hi)>>1; if(T[m] <= t) lo = m; else hi = m; }
   const f = T[hi]===T[lo] ? 0 : (t-T[lo])/(T[hi]-T[lo]); return [B.lat[lo] + (B.lat[hi]-B.lat[lo])*f, B.lon[lo] + (B.lon[hi]-B.lon[lo])*f]; }
-function drNearPhoto(t){ if(!S.phIdx || !S.phIdx.size) return null; for(const k of [0,1,-1,2,-2,3,-3]){ const p = S.phIdx.get(t+k); if(p) return p; } return null; }
+// ---- foto dell'intervallo: data/photos/DATA/ID/SECONDO-UTC.jpg (pubblicate con "Publish"); quelle appena caricate stanno in memoria
+const drPhKey = (iv, utc) => `photos/${DR.day.date}/${iv.id}/${utc}.jpg`;
+const drPhUrls = new Map();
+function drPhUrl(iv, utc){ const k = drPhKey(iv, utc), b = DR.newPh.get(k); if(b){ if(!drPhUrls.has(k)) drPhUrls.set(k, URL.createObjectURL(b)); return drPhUrls.get(k); } return 'data/' + k; }
+function drNearest(arr, t){ let best = null; for(const x of arr) if(best==null || Math.abs(x-t) < Math.abs(best-t)) best = x; return best; }
+function drValAt(t){ const T = DR.day.t; let lo = 0, hi = T.length-1; while(hi-lo > 1){ const m = (lo+hi)>>1; if(T[m] <= t) lo = m; else hi = m; } const i = Math.abs(T[lo]-t) <= Math.abs(T[hi]-t) ? lo : hi; return Math.abs(T[i]-t) <= 2 ? i : null; }
+function drPicData(utc){
+  const D0 = DR.day, i = drValAt(utc), v = (k, d) => { const x = i!=null && D0[k] ? D0[k][i] : null; return x==null ? '–' : x.toFixed(d); };
+  return [['TWS', v('tws',1), 'kn'], ['TWA', v('twa',0), '°'], ['AWA', v('awa',0), '°'], ['Boat speed', v('bsp',2), 'kn'], ['SOG', v('sog',2), 'kn'], ['Heel', v('heel',1), '°'], ['TTAB', v('tab',1), '°'], ['Rudder', v('rud',1), '°'], ['Forestay', v('fst',2), 't']];
+}
+function drPopup(iv, u, only){
+  if(only===undefined) only = DR.pop && DR.pop.iv===iv ? DR.pop.only : false; const fl = drFavList(iv); if(only && !fl.includes(u)) only = false;
+  DR.pop = {iv, u, only}; const K = DR.trk; if(K && K.sl){ K.k = Math.max(0, Math.min(K.N-1, u - K.t0)); K.sl.value = K.k; K.draw(); }   // lo slider segue la foto
+  $('phTitle').textContent = iv.title; $('phSub').textContent = `${drDate(DR.day.date)} · ${DR.day.event} · ${drHms(u, DR.day.off)} local`;
+  const ph = only ? fl : iv.photos, j = ph.indexOf(u);
+  $('phBody').innerHTML = drPicHTML(iv, u, true).replace('<div class="dr-ov">', `<button class="dr-arr l" type="button" data-drstep="-1" aria-label="Previous photo" ${j<=0 ? 'disabled' : ''}>‹</button><button class="dr-arr r" type="button" data-drstep="1" aria-label="Next photo" ${j>=ph.length-1 ? 'disabled' : ''}>›</button><div class="dr-ov">`)
+    + `<div class="dr-hint" style="margin-top:8px">${only ? 'Favourite' : 'Photo'} ${j+1} of ${ph.length} · ← → on the keyboard <span id="phFavMsg"></span></div>`;
+  drFavBtn(); $('phDl').hidden = false; $('phDl').disabled = false; $('phDl').textContent = 'Download';
+  $('phDl').onclick = ()=>drDownload(iv, u); $('phModal').hidden = false;
+}
+// download: la foto con i dati scritti in basso, come si vede nel popup
+async function drComposite(iv, u){
+    const img = new Image(); img.src = drPhUrl(iv, u); await img.decode();
+    const W = img.naturalWidth, H = img.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const k = W/1000, band = 150*k, gr = g.createLinearGradient(0, H-band-40*k, 0, H); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.8)'); g.fillStyle = gr; g.fillRect(0, H-band-40*k, W, band+40*k);
+    g.fillStyle = '#fff'; g.font = `600 ${22*k}px Inter,Arial,sans-serif`; g.fillText(`${drHms(u, DR.day.off)} · ${iv.title} · ${DR.day.event} ${DR.day.date}`, 18*k, H-band+30*k);
+    const f = drPicData(u), cw = (W-36*k)/f.length;
+    f.forEach(([l, x, un], j)=>{ const X = 18*k + j*cw; g.globalAlpha = .75; g.font = `500 ${12*k}px Inter,Arial,sans-serif`; g.fillText(l.toUpperCase(), X, H-62*k); g.globalAlpha = 1; g.font = `600 ${28*k}px Inter,Arial,sans-serif`; g.fillText(x, X, H-28*k); const w = g.measureText(x).width; g.globalAlpha = .75; g.font = `400 ${13*k}px Inter,Arial,sans-serif`; g.fillText(un, X + w + 3*k, H-28*k); g.globalAlpha = 1; });
+    return await new Promise(r=>c.toBlob(r, 'image/jpeg', .9));
+}
+async function drDownload(iv, u){
+  const b = $('phDl'); b.disabled = true; b.textContent = 'Preparing…';
+  try{
+    const blob = await drComposite(iv, u), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `Charisma_${DR.day.date}_${drHms(u, DR.day.off).replace(/:/g,'-')}.jpg`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+    b.textContent = 'Downloaded ✓';
+  }catch(err){ console.error(err); b.textContent = 'Download failed'; }
+  finally{ b.disabled = false; }
+}
+// preferiti: chiunque segna le foto con la stella; il segno (non la foto) va allo script Google, come i voti, e lo vedono tutti
+// DR.favs = {"AAAA-MM-GG|id": {secondo UTC: [nomi]}} letto dallo script; DR.myFavs = le stelle messe da questo browser
+async function drLoadFavs(){ try{ const r = await fetch(VOTE_URL + '?type=favs&t=' + Date.now()); const v = await r.json(); DR.favs = v.favs || {}; }catch(e){ /* script non raggiungibile: restano le stelle di questo browser */ } }
+const drMyKey = (iv, u) => `${DR.day.date}|${iv.id}|${u}`;
+function drFavNames(iv, u){ const n = ((DR.favs[drVkey(iv)] || {})[u] || []).slice(); if(DR.myFavs[drMyKey(iv, u)] && DR.me && !n.includes(DR.me)) n.push(DR.me); if(!DR.myFavs[drMyKey(iv, u)] && DR.me) return n.filter(x=>x!==DR.me); return n; }
+function drFavList(iv){ return (iv.photos||[]).filter(u=>drFavNames(iv, u).length || DR.myFavs[drMyKey(iv, u)]); }
+function drFavBtn(){ const P = DR.pop, b = $('phFav'); if(!P){ b.hidden = true; return; } const on = !!DR.myFavs[drMyKey(P.iv, P.u)], names = drFavNames(P.iv, P.u);
+  b.hidden = false; b.setAttribute('aria-pressed', String(on)); b.textContent = (on ? '★ Favourite' : '☆ Favourite') + (names.length ? ` · ${names.length}` : '');
+  b.title = names.length ? 'Favourite of: ' + names.join(', ') : 'Add to the favourites'; }
+function drFav(){
+  const P = DR.pop; if(!P) return; const k = drMyKey(P.iv, P.u), on = !!DR.myFavs[k], m = $('phFavMsg'), vk = drVkey(P.iv);
+  if(on) delete DR.myFavs[k]; else DR.myFavs[k] = 1; drStore.set('phi-dr-myfavs', DR.myFavs);
+  const f = DR.favs[vk] = DR.favs[vk] || {}, a = f[P.u] = (f[P.u] || []).filter(x=>x!==DR.me); if(!on) a.push(DR.me); if(!a.length) delete f[P.u];
+  drFavBtn(); drRow(P.iv); if(m) m.textContent = on ? '· removed from your favourites' : '· ★ added to the favourites';
+  drPost(Object.assign(drInfo(P.iv), {type: on ? 'unfav' : 'fav', utc: P.u, time: drHms(P.u, DR.day.off)})).catch(()=>{ const mm = $('phFavMsg'); if(mm) mm.textContent = '· saved only on this computer: the connection to the script failed'; });
+}
+$('phFav').addEventListener('click', ()=>{ if(!DR.me){ DR.pending = 'fav'; $('drNameIn').value = ''; $('drNameModal').hidden = false; setTimeout(()=>$('drNameIn').focus(), 30); return; } drFav(); });
+// riga sotto lo slider (Show picture, Favourites, Load photos)
+function drRowHTML(iv){ const n = (iv.photos||[]).length, nf = drFavList(iv).length;
+  return `<button class="btn small dr-show" type="button" data-drpic ${n ? '' : 'disabled'}>Show picture</button>${nf ? `<button class="btn small dr-fav" type="button" data-drfavs aria-pressed="true">★ Favourites (${nf})</button>` : ''}
+      ${unlocked ? `<button class="btn small" type="button" data-drphload="${esc(iv.id)}">${n ? 'Replace photos' : 'Load photos'}</button>` : ''}
+      <span class="dr-hint" id="drPhMsg">${n ? `${n} photos in this interval` : unlocked ? 'No photos yet: “Load photos” and choose the folder of the time lapse' : 'No photos for this interval'}</span>`; }
+function drRow(iv){ const r = $('drBody').querySelector('.dr-phrow'); if(r) r.innerHTML = drRowHTML(iv); }
+function drPicHTML(iv, utc, big){
+  const D0 = DR.day, f = drPicData(utc);
+  return `<div class="dr-picbox${big ? ' big' : ''}"><img src="${drPhUrl(iv, utc)}" alt="Onboard photo ${drHms(utc, D0.off)}">
+    <div class="dr-ov"><div class="ot"><b>${drHms(utc, D0.off)}</b> · ${esc(iv.title)}</div><div class="ov">${f.map(([l,x,u])=>`<span><i>${l}</i>${x}<small>${u}</small></span>`).join('')}</div></div></div>`;
+}
+// qualità progressiva: più foto tiene l'intervallo, più piccole e compresse (larghezza in px, qualità JPEG)
+function drPhLevel(n){ return n<=25 ? {w:1600, q:.82} : n<=60 ? {w:1400, q:.78} : n<=120 ? {w:1200, q:.72} : n<=240 ? {w:1000, q:.66} : {w:800, q:.6}; }
+const drPhKB = L => Math.round(200 * Math.pow(L.w/1600, 2) * Math.pow(L.q/.82, 1.5));   // peso stimato di una foto (kB)
+const drMB = (n, L) => { const mb = n * drPhKB(L) / 1024; return mb < 10 ? mb.toFixed(1) : Math.round(mb); };
+function drPhAsk(iv, n, dur){
+  const nh = Math.ceil(n/2), Lh = drPhLevel(nh), La = drPhLevel(n);
+  $('drPhT').textContent = iv.title; $('drPhP').textContent = `${n} photos in ${Math.round(dur/60)} min. Intervals longer than 2 minutes are lighter: choose how.`;
+  $('drPhHalf').textContent = `${nh} photos, one every 10 s · ${Lh.w} px · about ${drMB(nh, Lh)} MB`;
+  $('drPhAll').textContent = `${n} photos, one every 5 s · ${La.w} px · about ${drMB(n, La)} MB`;
+  $('drPhModal').hidden = false;
+  return new Promise(res=>{ const h = e=>{ const b = e.target.closest('[data-phc]'); if(!b) return; $('drPhModal').removeEventListener('click', h); $('drPhModal').hidden = true; res(b.dataset.phc || null); }; $('drPhModal').addEventListener('click', h); });
+}
+async function drShrink(file, L){
+  const bm = await createImageBitmap(file), w = Math.min(L.w, bm.width), h = Math.round(bm.height * w / bm.width), c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(bm, 0, 0, w, h); bm.close && bm.close(); return await new Promise(r=>c.toBlob(r, 'image/jpeg', L.q));
+}
+async function drLoadPhotos(iv, files){
+  const msg = () => $('drPhMsg'), say = t => { const m = msg(); if(m) m.textContent = t; };
+  const imgs = files.filter(f=>/\.(jpe?g|png|webp)$/i.test(f.name)); if(!imgs.length){ say('No photo (.jpg / .png) in that folder.'); return; }
+  const [a, b] = drRange(iv), off = autoOffH(DR.day.date).h, keep = new Map(); let lo = Infinity, hi = -Infinity, k = 0;
+  for(const f of imgs){ if(++k % 300 === 0) say(`Reading the times: ${k} of ${imgs.length}…`);
+    const t = phTime(f.name) || await exifTime(f); if(!t) continue; const utc = t.loc - Math.round((t.off!=null ? t.off : off)*3600);
+    if(utc < lo) lo = utc; if(utc > hi) hi = utc; if(utc >= a-3 && utc <= b+3 && !keep.has(utc)) keep.set(utc, f); }
+  if(!keep.size){ say(fin(lo) ? `No photo between ${iv.from} and ${iv.to}: the folder goes from ${drHms(lo, off)} to ${drHms(hi, off)} local${new Date(lo*1000).toISOString().slice(0,10)!==DR.day.date ? ' of another day' : ''}.` : 'No photo with a readable time (name like …_2026-11-14_13-20-57.jpg, or EXIF date).'); return; }
+  // fino a 2 minuti: tutte le foto alla qualità piena; oltre: metà delle foto oppure tutte con qualità più bassa (scelta dell'utente)
+  let ts = [...keep.keys()].sort((x,y)=>x-y); const dur = b - a;
+  if(dur > 120){ const c = await drPhAsk(iv, ts.length, dur); if(!c){ say('Photos not loaded.'); return; } if(c==='half') ts = ts.filter((u,j)=>j%2===0); }
+  const L = dur > 120 ? drPhLevel(ts.length) : drPhLevel(Math.min(ts.length, 25)); let n = 0;
+  for(const u of ts){ say(`Preparing photo ${++n} of ${ts.length}…`); DR.newPh.set(drPhKey(iv, u), await drShrink(keep.get(u), L)); }
+  for(const k of [...DR.newPh.keys()]) if(k.startsWith(`photos/${DR.day.date}/${iv.id}/`) && !ts.includes(+k.split('/').pop().replace('.jpg',''))) DR.newPh.delete(k);
+  for(const u of iv.photos||[]) if(!ts.includes(u) && !DR.newPh.has(drPhKey(iv, u))) S.delPaths.add('data/' + drPhKey(iv, u));
+  iv.photos = ts; drDirty(); drReAna();
+  say(`${ts.length} photos kept (of ${imgs.length} in the folder) · ${L.w} px · about ${drMB(ts.length, L)} MB · press Publish to put them on the site.`);
+}
 async function drTracker(el, iv, st){
-  const cv = el.querySelector('canvas'), sl = el.querySelector('input[type=range]'), tm = el.querySelector('.tm'), ro = el.querySelector('.dr-ro'), phEl = el.querySelector('.dr-photo');
+  const cv = el.querySelector('canvas'), sl = el.querySelector('input[type=range]'), tm = el.querySelector('.tm'), ro = el.querySelector('.dr-ro');
   const D0 = DR.day, t0 = st.t0, t1 = st.t1, N = t1 - t0 + 1, K = {playing:false, k:0, rot:true}; DR.trk = K; sl.max = N-1;
   const iAt = new Map(); st.ii.forEach(i=>iAt.set(D0.t[i], i));
   const twdAt = new Map(); st.ii.forEach(i=>{ if(D0.hdg && D0.hdg[i]!=null && D0.twa[i]!=null) twdAt.set(D0.t[i], nrm(D0.hdg[i] + D0.twa[i])); });
@@ -2244,7 +2371,6 @@ async function drTracker(el, iv, st){
     if(DR.trk!==K) return; const k = K.k, t = t0 + k; tm.textContent = drHms(t, D0.off);
     const i = iAt.get(t), v = (c, dd) => drFx(D0[c] && D0[c][i], dd);
     ro.innerHTML = i!=null ? `Charisma · TWS <b>${v('tws',1)}</b> kn · TWD <b>${drFx(twdAt.get(t),0)}°</b> · TWA <b>${v('twa',0)}°</b> · AWA <b>${v('awa',0)}°</b> · BSP <b>${v('bsp',2)}</b> · SOG <b>${v('sog',2)}</b> · Heel <b>${v('heel',1)}°</b> · TTAB <b>${v('tab',1)}°</b> · Rudder <b>${v('rud',1)}°</b>` : 'No log data at this second';
-    const ph = drNearPhoto(t); phEl.hidden = !ph; if(ph && phEl.dataset.name!==ph.name){ phEl.dataset.name = ph.name; phEl.innerHTML = `<img src="${phUrl(ph)}" alt="Onboard photo at ${drHms(ph.utc, D0.off)}" data-drphoto><span class="dr-hint">Photo ${drHms(ph.utc, D0.off)} · click to enlarge</span>`; }
     if(!pts.length) return;
     const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if(cv.width !== Math.round(W*dpr)){ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
     const g = cv.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
@@ -2268,7 +2394,7 @@ async function drTracker(el, iv, st){
     g.font = '400 10px Inter,system-ui,sans-serif'; g.fillStyle = '#595959'; g.fillText(K.rot ? 'Wind at the top' : 'North at the top', 12, H-12);
     g.strokeStyle = '#595959'; g.lineWidth = 1; g.beginPath(); g.moveTo(12, H-28); g.lineTo(12+200*sc, H-28); g.stroke(); g.fillText('200 m', 12, H-32);
   }
-  K.draw = draw; draw();
+  K.draw = draw; K.t0 = t0; K.N = N; K.sl = sl; draw();
   // posizioni: GPS di Charisma dall'archivio del log, flotta dalle regate pubblicate della stessa data
   await drPositions(D0.d); D0.lat = D0.d.lat; D0.lon = D0.d.lon;
   const fleet = await drFleet(D0.date); if(DR.trk!==K) return;
@@ -2336,6 +2462,7 @@ $('drForm').addEventListener('submit', e=>{
 $('drNameForm').addEventListener('submit', e=>{ e.preventDefault(); const n = $('drNameIn').value.trim().slice(0, 30); if(!n) return;
   DR.me = n; drStore.set('phi-dr-me', n); $('drNameModal').hidden = true;
   if(DR.pending==='note'){ DR.pending = null; drNote(); }
+  else if(DR.pending==='fav'){ DR.pending = null; drFav(); }
   else if(DR.pending){ const k = DR.pending; DR.pending = null; drVote(k, document.querySelector(`[data-drvote="${k}"]`) || $('drBody')); } else drList(); });
 $('drNameCancel').addEventListener('click', ()=>{ $('drNameModal').hidden = true; DR.pending = null; });
 document.addEventListener('click', e=>{
@@ -2347,6 +2474,7 @@ document.addEventListener('click', e=>{
   const a = e.target.closest('[data-dract]');
   if(a){ if(!unlocked) return; const iv = drCur(a.dataset.id); if(!iv) return;
     if(a.dataset.dract==='del'){ if(!a.dataset.sure){ a.dataset.sure = '1'; a.textContent = 'Sure? Delete'; a.classList.add('dark'); setTimeout(()=>{ if(a.isConnected){ delete a.dataset.sure; a.textContent = 'Delete'; a.classList.remove('dark'); } }, 4000); return; }
+      for(const u of iv.photos||[]){ const k = drPhKey(iv, u); if(DR.newPh.has(k)) DR.newPh.delete(k); else S.delPaths.add('data/' + k); }
       DR.ivals[DR.day.date] = drIvs().filter(x=>x!==iv); drDirty(); drList(); }
     else if(a.dataset.dract==='edit') drOpenForm(iv);
     else if(a.dataset.dract==='save'){ const j = DR.tgts.findIndex(T=>T.id===drTid(iv));
@@ -2356,8 +2484,15 @@ document.addEventListener('click', e=>{
   const sp = e.target.closest('[data-drsplit]'); if(sp){ DR.split = sp.dataset.drsplit==='1'; drStore.set('phi-dr-split', DR.split); drKeep(sp, drReAna); return; }
   const mv = e.target.closest('[data-drmv]'); if(mv){ const k = mv.dataset.drcol, j = DR.cols.indexOf(k), n = j + (+mv.dataset.drmv); if(n<0 || n>=DR.cols.length) return; DR.cols.splice(j,1); DR.cols.splice(n,0,k); drStore.set('phi-dr-cols', DR.cols); drKeep(mv, drReAna); return; }
   const th = e.target.closest('th[data-drcol]'); if(th){ const iv = drCur(DR.open[DR.day.date]); if(!iv) return; DR.sel[drVkey(iv)] = th.dataset.drcol; drStore.set('phi-dr-sel', DR.sel); drKeep(th, drReAna); return; }
-  const im = e.target.closest('[data-drphoto]'); if(im){ $('phTitle').textContent = 'Onboard photo'; $('phSub').textContent = im.alt; $('phBody').innerHTML = `<div class="phview"><img src="${im.src}" alt=""></div>`; $('phModal').hidden = false; return; }
+  if(e.target.closest('[data-drpic]')){ const iv = drCur(DR.open[DR.day.date]), K = DR.trk; if(!iv || !K || !(iv.photos||[]).length) return;
+    const u = drNearest(iv.photos, K.t0 + K.k); K.k = Math.max(0, Math.min(K.N-1, u - K.t0)); K.sl.value = K.k; K.draw();
+    drPopup(iv, u, false); return; }
+  if(e.target.closest('[data-drfavs]')){ const iv = drCur(DR.open[DR.day.date]), K = DR.trk, fl = iv ? drFavList(iv) : []; if(!fl.length) return; drPopup(iv, K ? drNearest(fl, K.t0 + K.k) : fl[0], true); return; }
+  const pl = e.target.closest('[data-drphload]'); if(pl){ if(!unlocked) return; DR.phFor = pl.dataset.drphload; $('drPhIn').click(); return; }
+
 });
+$('drPhIn').addEventListener('change', async e=>{ const fs = Array.from(e.target.files); e.target.value = ''; const iv = DR.phFor && drCur(DR.phFor); DR.phFor = null;
+  if(!iv || !fs.length || DR.phBusy) return; DR.phBusy = true; try{ await drLoadPhotos(iv, fs); }catch(err){ console.error(err); const m = $('drPhMsg'); if(m) m.textContent = 'The photos could not be read: ' + (err.message||err); } finally{ DR.phBusy = false; } });
 let drDrag = null;
 document.addEventListener('dragstart', e=>{ const th = e.target.closest && e.target.closest('th[data-drcol]'); if(th){ drDrag = th.dataset.drcol; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', drDrag); } });
 document.addEventListener('dragover', e=>{ const th = e.target.closest && e.target.closest('th[data-drcol]'); if(th && drDrag){ e.preventDefault(); document.querySelectorAll('th.dragover').forEach(x=>x.classList.remove('dragover')); th.classList.add('dragover'); } });
@@ -2390,32 +2525,10 @@ async function exifTime(f){
 function phTime(name){ const m = name.match(/(?<!\d)(20\d\d)-(\d\d)-(\d\d)[ _T](\d\d)[-_.:](\d\d)[-_.:](\d\d)(?!\d)/) || name.match(/(?<!\d)(20\d\d)(\d\d)(\d\d)[ _T-](\d\d)(\d\d)(\d\d)(?!\d)/);
   if(!m || +m[2]<1 || +m[2]>12 || +m[3]<1 || +m[3]>31 || +m[4]>23 || +m[5]>59 || +m[6]>59) return null;
   return {loc: Date.UTC(+m[1], +m[2]-1, +m[3], +m[4], +m[5], +m[6])/1000, date: `${m[1]}-${m[2]}-${m[3]}`, off: null}; }
-function phIndex(){
-  S.phIdx = new Map();
-  for(const p of S.phList){ const h = p.off!=null ? p.off : S.phOff==='auto' ? autoOffH(p.date).h : +S.phOff; p.utc = p.loc - Math.round(h*3600); if(!S.phIdx.has(p.utc)) S.phIdx.set(p.utc, p); }
-}
-function paintPhStat(){
-  const el = $('phStat'); if(!el) return;
-  if(!S.phList.length){ el.innerHTML = 'not loaded (they stay on this computer, nothing is published)'; return; }
-  const dates = [...new Set(S.phList.map(p=>p.date))].sort(), all = drDays(), ts = new Set(); all.forEach(d=>d.t.forEach(t=>ts.add(t)));
-  let lk = 0; for(const p of S.phList) for(const dt of [0,1,-1,2,-2]) if(ts.has(p.utc+dt)){ lk++; break; }
-  const a = autoOffH(dates[0]), opts = []; for(let h=-12; h<=14; h++) opts.push(`<option value="${h}" ${String(h)===String(S.phOff)?'selected':''}>${offTxt(h)}</option>`);
-  el.innerHTML = `<b>${S.phList.length}</b> photo${S.phList.length===1?'':'s'} (${dates.map(d=>d.slice(8)+'.'+d.slice(5,7)).join(', ')}) · <b>${lk}</b> on the log data · photo clock <select id="phOff"><option value="auto" ${S.phOff==='auto'?'selected':''}>${offTxt(a.h)} · ${esc(a.src)}</option>${opts.join('')}</select>`;
-  $('phOff').addEventListener('change', e=>{ S.phOff = e.target.value; phIndex(); renderDaily(); });
-}
-$('phBtn').addEventListener('click', ()=>$('phFolder').click());
-$('phFolder').addEventListener('change', async e=>{
-  const fs = Array.from(e.target.files).filter(f=>/\.(jpe?g|png|webp)$/i.test(f.name)); e.target.value = '';
-  if(!fs.length){ setStatus('No photo (.jpg / .png) in that folder.', true); return; }
-  S.phList.forEach(p=>{ if(p.url) URL.revokeObjectURL(p.url); });
-  const list = []; let bad = 0, k = 0;
-  for(const f of fs){ if(++k % 200 === 0) $('phStat').textContent = `reading ${k} of ${fs.length}…`;
-    const t = phTime(f.name) || await exifTime(f); if(!t){ bad++; continue; } list.push(Object.assign({file: f, name: f.name, url: null}, t)); }
-  list.sort((a,b)=>a.loc-b.loc); S.phList = list; phIndex(); renderDaily();
-  setStatus(`${list.length} photo${list.length===1?'':'s'} loaded${bad ? `, ${bad} without a readable time (name like …_2026-11-14_13-20-57.jpg, or EXIF date)` : ''}. Move the slider of an interval: the photo of that second appears under the replay.`, !list.length);
-});
-const phUrl = p => p.url || (p.url = URL.createObjectURL(p.file));
 $('phClose').addEventListener('click', ()=>{ $('phModal').hidden = true; });
+$('phModal').addEventListener('click', e=>{ if(e.target.id==='phModal'){ $('phModal').hidden = true; return; } const st = e.target.closest('[data-drstep]'); if(st) drStep(+st.dataset.drstep); });
+function drStep(d){ if(!DR.pop || $('phModal').hidden) return; const P = DR.pop, ph = P.only ? drFavList(P.iv) : P.iv.photos, j = ph.indexOf(P.u) + d; if(j>=0 && j<ph.length) drPopup(P.iv, ph[j], P.only); }
+document.addEventListener('keydown', e=>{ if($('phModal').hidden || !DR.pop) return; if(e.key==='ArrowRight'){ e.preventDefault(); drStep(1); } else if(e.key==='ArrowLeft'){ e.preventDefault(); drStep(-1); } });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('phModal').hidden) $('phModal').hidden = true; });
 // colonne aggiunte dopo che un giorno era già nel database (es. AWA): si prendono dall'archivio del log pulito
 // (logs/clean-DATA.json.gz contiene tutte le colonne). Al prossimo "Publish" finiscono anche nel database.
@@ -2437,7 +2550,7 @@ async function openDaily(date){
   $('subtitle').textContent = 'Daily report · onboard data'; $('drBody').innerHTML = '<div class="note">Loading the onboard data…</div>';
   S.curId = 'daily-'+date; goTo('#daily-'+date);
   { const l = (S.hist ? histIndexFromMap() : S.histIdx).find(x=>x.date===date), p = l ? logPlace(l) : dateToPlace(date); paintPageCrumbs('daily', 'Daily report · ' + date, p); setPath(p ? ['races', String(evById(p.e).y), p.e, p.d, 'daily-'+date] : ['races', 'none', 'none', 'daily-'+date]); }
-  $('drList').innerHTML = ''; await loadHistory(); await drLoadIvals(); if(unlocked && !DR.votes) await drLoadVotes();
+  $('drList').innerHTML = ''; await loadHistory(); await drLoadIvals(); await drLoadFavs(); if(unlocked && !DR.votes) await drLoadVotes();
   S.dr.date = date; renderDaily(); window.scrollTo({top:0});
   if(await fillFromArchive()){ DR.day = null; renderDaily(); }
 }
@@ -2686,7 +2799,7 @@ async function ghPublish(list, dels, onProg){
   if(!tree.length) return null;
   onProg('Saving…');
   const t = await gh(c, '/git/trees', {method:'POST', body: JSON.stringify({base_tree: commit.tree.sha, tree})});
-  const nc = await gh(c, '/git/commits', {method:'POST', body: JSON.stringify({message: `Race analysis: ${list.map(f=>f.name).join(', ')}${dels.length ? ' · removed '+dels.length : ''}`, tree: t.sha, parents: [base]})});
+  const nc = await gh(c, '/git/commits', {method:'POST', body: JSON.stringify({message: `Race analysis: ${list.filter(f=>!f.ph).map(f=>f.name).join(', ')}${list.some(f=>f.ph) ? ` · ${list.filter(f=>f.ph).length} photos` : ''}${dels.length ? ' · removed '+dels.length : ''}`, tree: t.sha, parents: [base]})});
   await gh(c, `/git/refs/heads/${encodeURIComponent(br)}`, {method:'PATCH', body: JSON.stringify({sha: nc.sha})});
   return nc.sha;
 }
@@ -2802,7 +2915,7 @@ $('plCancel').addEventListener('click', ()=>{ $('plModal').hidden = true; if(plR
 $('plOk').addEventListener('click', ()=>{ $('plModal').hidden = true; const p = {e:$('plEvent').value, d:$('plDay').value}; setDest(p); if(plResolve) plResolve({p, publish: !$('plPubRow').hidden && $('plPub').checked}); plResolve = null; });
 function afterPublished(list){
   list.forEach(f=>{ if(f.arch) S.arch.delete(f.arch); });
-  list.forEach(f=>{ if(f.name==='onboard.json') S.onbDirty = false; if(f.hist) S.histDirty = false; if(f.reg) S.filesDirty = false; if(f.name==='races.json') S.indexDirty = false; if(f.iv) S.ivDirty = false; });
+  list.forEach(f=>{ if(f.name==='onboard.json') S.onbDirty = false; if(f.hist) S.histDirty = false; if(f.reg) S.filesDirty = false; if(f.name==='races.json') S.indexDirty = false; if(f.iv) S.ivDirty = false; if(f.ph) DR.newPh.delete(f.ph); });
   S.delPaths.clear(); S.chk = null; paintExport();
 }
 async function autoPublish(){
@@ -2838,7 +2951,7 @@ $('rsForm').addEventListener('submit', async e=>{
   // stato locale: tutto vuoto, restano solo le cartelle
   setPlaying(false); S.raw = []; S.an = null; S.source = null; S.local = null; S.localPlace = null; S.curId = null;
   S.index = []; S.onbRows = []; S.hist = new Map(); S.histIdx = []; S.files = []; S.delPaths.clear(); S.chk = null; S.arch = new Map(); S.archIdx = [];
-  S.onbDirty = S.histDirty = S.filesDirty = S.indexDirty = S.ivDirty = false; DR.ivals = {}; DR.tgts = []; DR.day = null;
+  S.onbDirty = S.histDirty = S.filesDirty = S.indexDirty = S.ivDirty = false; DR.ivals = {}; DR.tgts = []; DR.day = null; DR.newPh.clear();
   $('rsModal').hidden = true; navTo('races', []); paintExport(); $('setup').hidden = false; setStatus('Reset done: all data removed, only the empty folders are left.' + remote);
 });
 
